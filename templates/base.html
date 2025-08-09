@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="{{ 'ar' if lang == 'ar' else 'en' }}" dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ content.site_title[lang] if content.site_title else 'صوتنا يروي' }}{% endblock %}</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Arabic and English -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="row align-items-center py-3">
+                <!-- School Logo (Right) -->
+                <div class="col-md-3 text-{{ 'start' if lang == 'ar' else 'end' }}">
+                    <img src="{{ url_for('static', filename='images/school-logo.png') }}" alt="School Logo" class="logo school-logo">
+                </div>
+                
+                <!-- Main Title (Center) -->
+                <div class="col-md-6 text-center">
+                    <h1 class="main-title">{{ content.main_title[lang] if content.main_title else 'صوتنا يروي' }}</h1>
+                    <p class="subtitle">{{ content.subtitle[lang] if content.subtitle else 'حكاية إبداعنا' }}</p>
+                </div>
+                
+                <!-- Podcast Logo (Left) -->
+                <div class="col-md-3 text-{{ 'end' if lang == 'ar' else 'start' }}">
+                    <img src="{{ url_for('static', filename='images/podcast-logo-white.png') }}" alt="Podcast Logo" class="logo podcast-logo">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Decorative Stars -->
+        <div class="stars-decoration">
+            <img src="{{ url_for('static', filename='images/stars.png') }}" alt="Stars" class="stars">
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg main-nav">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav {{ 'me-auto' if lang == 'en' else 'ms-auto' }}">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}">
+                            {{ content.nav.home[lang] if content.nav and content.nav.home else ('الرئيسية' if lang == 'ar' else 'Home') }}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('about') }}">
+                            {{ content.nav.about[lang] if content.nav and content.nav.about else ('من نحن' if lang == 'ar' else 'About Us') }}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('episodes') }}">
+                            {{ content.nav.episodes[lang] if content.nav and content.nav.episodes else ('الحلقات' if lang == 'ar' else 'Episodes') }}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('contact') }}">
+                            {{ content.nav.contact[lang] if content.nav and content.nav.contact else ('اتصل بنا' if lang == 'ar' else 'Contact') }}
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Language Toggle -->
+                <div class="language-toggle">
+                    <a href="{{ url_for('set_language', language='ar') }}" class="btn btn-sm {{ 'btn-primary' if lang == 'ar' else 'btn-outline-primary' }}">العربية</a>
+                    <a href="{{ url_for('set_language', language='en') }}" class="btn btn-sm {{ 'btn-primary' if lang == 'en' else 'btn-outline-primary' }}">English</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8">
+                    <h5>{{ content.footer.title[lang] if content.footer and content.footer.title else ('مدرسة معاوية بن أبي سفيان الثانوية الشاملة للبنين' if lang == 'ar' else 'Muawiyah bin Abi Sufyan Secondary School for Boys') }}</h5>
+                    <p>{{ content.footer.description[lang] if content.footer and content.footer.description else ('تأسست عام 1971م' if lang == 'ar' else 'Established in 1971') }}</p>
+                </div>
+                <div class="col-md-4 text-{{ 'start' if lang == 'ar' else 'end' }}">
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1CFZToEk8k/" target="_blank" class="social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://youtube.com/channel/UCV5mCTOjmuHpjKrMEYaUcUA?si=cJsG5cfb1E2GgY9U" target="_blank" class="social-link">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://whatsapp.com/channel/0029VaxoXBG3bbUwKe8pkH1R" target="_blank" class="social-link">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.instagram.com" target="_blank" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2024 {{ content.footer.copyright[lang] if content.footer and content.footer.copyright else ('صوتنا يروي - جميع الحقوق محفوظة' if lang == 'ar' else 'Sawtona Yarwee - All Rights Reserved') }}</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

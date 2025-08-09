@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block title %}{{ content.about.title[lang] if content.about and content.about.title else ('من نحن' if lang == 'ar' else 'About Us') }} - {{ super() }}{% endblock %}
+
+{% block content %}
+<!-- About Header -->
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">
+            {{ content.about.title[lang] if content.about and content.about.title else ('من نحن' if lang == 'ar' else 'About Us') }}
+        </h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ url_for('index') }}">{{ 'الرئيسية' if lang == 'ar' else 'Home' }}</a></li>
+                <li class="breadcrumb-item active">{{ 'من نحن' if lang == 'ar' else 'About Us' }}</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- School Introduction -->
+<section class="school-intro py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 mx-auto text-center">
+                <h2 class="section-title">
+                    {{ content.school.name[lang] if content.school and content.school.name else ('مدرسة معاوية بن أبي سفيان الثانوية الشاملة للبنين' if lang == 'ar' else 'Muawiyah bin Abi Sufyan Secondary School for Boys') }}
+                </h2>
+                <p class="lead">
+                    {{ content.school.motto[lang] if content.school and content.school.motto else ('"صوتنا يروي… حكاية إبداعنا"' if lang == 'ar' else '"Our Voice Tells... The Story of Our Creativity"') }}
+                </p>
+                <p>
+                    {{ content.school.description[lang] if content.school and content.school.description else ('صوتنا يروي مبادرة تطوعية تعليمية إعلامية إرشادية تهدف إلى تنمية مهارات الطلاب والمعلمين في مجالات الحوار والإلقاء والتواصل من خلال بث حلقات بودكاست منهجية وغير منهجية تلامس قضايا تعليمية واجتماعية تثقيفية' if lang == 'ar' else 'Sawtona Yarwee is a voluntary educational media initiative aimed at developing students and teachers skills in dialogue, presentation, and communication through broadcasting curricular and non-curricular podcast episodes that touch on educational, social, and cultural issues') }}
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Vision, Mission, Values -->
+<section class="vmv-section py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="vmv-card">
+                    <div class="vmv-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h4>{{ 'الرؤية' if lang == 'ar' else 'Vision' }}</h4>
+                    <p>
+                        {{ content.vision[lang] if content.vision else ('أن تكون مبادرة صوتنا يروي منصة تربوية مبتكرة تعزز الإبداع والموهبة لدى طلبة المدارس، وتساهم في بناء جيل واعٍ بالمعرفة والقيم والانتماء' if lang == 'ar' else 'To be an innovative educational platform that enhances creativity and talent among school students and contributes to building a generation aware of knowledge, values, and belonging') }}
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="vmv-card">
+                    <div class="vmv-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h4>{{ 'الرسالة' if lang == 'ar' else 'Mission' }}</h4>
+                    <p>
+                        {{ content.mission[lang] if content.mission else ('تقديم محتوى تثقيفي وتربوي يسلط الضوء على إنجازات الطلبة، وينمي مهارات التواصل والتفكير الناقد لديهم، بما يواكب تطلعات التربية الحديثة ويعكس روح المشاركة الفاعلة' if lang == 'ar' else 'Providing educational content that highlights student achievements and develops their communication and critical thinking skills, in line with modern education aspirations and reflecting the spirit of active participation') }}
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="vmv-card">
+                    <div class="vmv-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h4>{{ 'القيم الجوهرية' if lang == 'ar' else 'Core Values' }}</h4>
+                    <ul class="values-list">
+                        <li><strong>{{ 'الإبداع:' if lang == 'ar' else 'Creativity:' }}</strong> {{ 'تحفيز الطلبة على الابتكار والتفكير خارج الصندوق' if lang == 'ar' else 'Encouraging students to innovate and think outside the box' }}</li>
+                        <li><strong>{{ 'التميز:' if lang == 'ar' else 'Excellence:' }}</strong> {{ 'تقديم محتوى هادف بجودة عالية' if lang == 'ar' else 'Providing meaningful content with high quality' }}</li>
+                        <li><strong>{{ 'الانتماء:' if lang == 'ar' else 'Belonging:' }}</strong> {{ 'تعزيز حب الوطن والمدرسة في نفوس الطلبة' if lang == 'ar' else 'Enhancing love for country and school in students hearts' }}</li>
+                        <li><strong>{{ 'التعاون:' if lang == 'ar' else 'Cooperation:' }}</strong> {{ 'بناء روح الفريق بين الطلبة والمعلمين' if lang == 'ar' else 'Building team spirit between students and teachers' }}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="team-section py-5">
+    <div class="container">
+        <h2 class="section-title text-center mb-5">
+            {{ 'فريق صوتنا يروي' if lang == 'ar' else 'Sawtona Yarwee Team' }}
+        </h2>
+        
+        <!-- Team Leader -->
+        <div class="team-leader mb-5">
+            <div class="row align-items-center">
+                <div class="col-md-3 text-center">
+                    <div class="team-photo">
+                        <img src="https://via.placeholder.com/200x200?text=Leader" alt="Team Leader" class="img-fluid rounded-circle">
+                    </div>
+                </div>
+                <div class="col-md-9">
+                    <h4 class="team-role">{{ 'رئيس فريق صوتنا يروي' if lang == 'ar' else 'Sawtona Yarwee Team Leader' }}</h4>
+                    <h3 class="team-name">{{ 'ناصر إبراهيم المكحل' if lang == 'ar' else 'Nasser Ibrahim Al-Makhal' }}</h3>
+                    <p class="team-description">
+                        {{ 'يقود الفريق نحو تحقيق أهداف المبادرة في تطوير مهارات الطلاب وتعزيز روح الإبداع والتميز' if lang == 'ar' else 'Leading the team towards achieving the initiative goals in developing student skills and enhancing the spirit of creativity and excellence' }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teachers Team -->
+        <div class="teachers-section mb-5">
+            <h3 class="subsection-title">{{ 'المعلمون' if lang == 'ar' else 'Teachers' }}</h3>
+            <div class="row">
+                {% set teachers = [
+                    {'name_ar': 'ناصر إبراهيم محمد المكحل', 'name_en': 'Nasser Ibrahim Mohammed Al-Makhal'},
+                    {'name_ar': 'حماد يوسف حماد الصويتي', 'name_en': 'Hammad Youssef Hammad Al-Suwaiti'},
+                    {'name_ar': 'أمجد طاهر محمود الشواهنة', 'name_en': 'Amjad Taher Mahmoud Al-Shawahna'},
+                    {'name_ar': 'وليد صالح يوسف صرصور', 'name_en': 'Waleed Saleh Youssef Sarsour'},
+                    {'name_ar': 'محمد زهير عبد المحيد فرعون', 'name_en': 'Mohammed Zuhair Abdul Mohayyed Pharaoh'}
+                ] %}
+                
+                {% for teacher in teachers %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <img src="https://via.placeholder.com/150x150?text=Teacher" alt="{{ teacher.name_ar }}" class="img-fluid rounded-circle">
+                        </div>
+                        <div class="team-info">
+                            <h5 class="team-name">{{ teacher['name_' + lang] }}</h5>
+                            <p class="team-role">{{ 'معلم' if lang == 'ar' else 'Teacher' }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Students Team -->
+        <div class="students-section">
+            <h3 class="subsection-title">{{ 'الطلاب' if lang == 'ar' else 'Students' }}</h3>
+            <div class="row">
+                {% set students = [
+                    {'name_ar': 'أسامة أحمد زهير مسعود', 'name_en': 'Osama Ahmed Zuhair Masoud'},
+                    {'name_ar': 'عبد العزيز فؤاد محمد صبيح', 'name_en': 'Abdul Aziz Fouad Mohammed Sabeeh'}
+                ] %}
+                
+                {% for student in students %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <img src="https://via.placeholder.com/150x150?text=Student" alt="{{ student.name_ar }}" class="img-fluid rounded-circle">
+                        </div>
+                        <div class="team-info">
+                            <h5 class="team-name">{{ student['name_' + lang] }}</h5>
+                            <p class="team-role">{{ 'طالب' if lang == 'ar' else 'Student' }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Goals Section -->
+<section class="goals-section py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title text-center mb-5">
+            {{ 'أهدافنا' if lang == 'ar' else 'Our Goals' }}
+        </h2>
+        
+        <div class="row">
+            {% set goals = [
+                {'icon': 'fas fa-microphone', 'text_ar': 'إبراز المواهب الطلابية من خلال البودكاست', 'text_en': 'Highlighting student talents through podcasts'},
+                {'icon': 'fas fa-comments', 'text_ar': 'تعزيز مهارات الاتصال والتواصل لدى الطلبة', 'text_en': 'Enhancing communication skills among students'},
+                {'icon': 'fas fa-brain', 'text_ar': 'نشر ثقافة الحوار البنّاء والتفكير الناقد', 'text_en': 'Spreading culture of constructive dialogue and critical thinking'},
+                {'icon': 'fas fa-lightbulb', 'text_ar': 'دعم الابتكار في تقديم المحتوى التربوي الرقمي', 'text_en': 'Supporting innovation in digital educational content'},
+                {'icon': 'fas fa-users', 'text_ar': 'ربط المدرسة بالمجتمع المحلي من خلال إنتاجات الطلبة', 'text_en': 'Connecting school with local community through student productions'},
+                {'icon': 'fas fa-flag', 'text_ar': 'تعزيز الانتماء للوطن', 'text_en': 'Enhancing national belonging'}
+            ] %}
+            
+            {% for goal in goals %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="goal-card">
+                    <div class="goal-icon">
+                        <i class="{{ goal.icon }}"></i>
+                    </div>
+                    <p>{{ goal['text_' + lang] }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,120 @@
+{
+  "site_title": {
+    "ar": "صوتنا يروي",
+    "en": "Sawtona Yarwee"
+  },
+  "main_title": {
+    "ar": "صوتنا يروي",
+    "en": "Sawtona Yarwee"
+  },
+  "subtitle": {
+    "ar": "حكاية إبداعنا",
+    "en": "The Story of Our Creativity"
+  },
+  "nav": {
+    "home": {
+      "ar": "الرئيسية",
+      "en": "Home"
+    },
+    "about": {
+      "ar": "من نحن",
+      "en": "About Us"
+    },
+    "episodes": {
+      "ar": "الحلقات",
+      "en": "Episodes"
+    },
+    "contact": {
+      "ar": "اتصل بنا",
+      "en": "Contact"
+    }
+  },
+  "hero": {
+    "title": {
+      "ar": "صوتنا يروي… حكاية إبداعنا",
+      "en": "Our Voice Tells... The Story of Our Creativity"
+    },
+    "description": {
+      "ar": "مبادرة تطوعية تعليمية إعلامية إرشادية تهدف إلى تنمية مهارات الطلاب والمعلمين في مجالات الحوار والإلقاء والتواصل من خلال بث حلقات بودكاست منهجية وغير منهجية تلامس قضايا تعليمية واجتماعية تثقيفية",
+      "en": "An educational media initiative aimed at developing students and teachers skills in dialogue, presentation, and communication through broadcasting curricular and non-curricular podcast episodes that touch on educational, social, and cultural issues"
+    },
+    "cta": {
+      "ar": "استمع للحلقات",
+      "en": "Listen to Episodes"
+    }
+  },
+  "featured": {
+    "title": {
+      "ar": "الحلقات المميزة",
+      "en": "Featured Episodes"
+    }
+  },
+  "about_preview": {
+    "title": {
+      "ar": "من نحن",
+      "en": "About Us"
+    },
+    "description": {
+      "ar": "مدرسة معاوية بن أبي سفيان الثانوية الشاملة للبنين",
+      "en": "Muawiyah bin Abi Sufyan Secondary School for Boys"
+    },
+    "mission": {
+      "ar": "نحرص من خلال مبادرة صوتنا يروي على نشر الوعي المجتمعي بأهمية التعليم والتربية",
+      "en": "Through our Sawtona Yarwee initiative, we focus on spreading community awareness about the importance of education"
+    }
+  },
+  "about": {
+    "title": {
+      "ar": "من نحن",
+      "en": "About Us"
+    }
+  },
+  "school": {
+    "name": {
+      "ar": "مدرسة معاوية بن أبي سفيان الثانوية الشاملة للبنين",
+      "en": "Muawiyah bin Abi Sufyan Secondary School for Boys"
+    },
+    "motto": {
+      "ar": "\"صوتنا يروي… حكاية إبداعنا\"",
+      "en": "\"Our Voice Tells... The Story of Our Creativity\""
+    },
+    "description": {
+      "ar": "صوتنا يروي مبادرة تطوعية تعليمية إعلامية إرشادية تهدف إلى تنمية مهارات الطلاب والمعلمين في مجالات الحوار والإلقاء والتواصل من خلال بث حلقات بودكاست منهجية وغير منهجية تلامس قضايا تعليمية واجتماعية تثقيفية حيث نحرص من خلالها على نشر الوعي المجتمعي بأهمية التعليم",
+      "en": "Sawtona Yarwee is a voluntary educational media initiative aimed at developing students and teachers skills in dialogue, presentation, and communication through broadcasting curricular and non-curricular podcast episodes that touch on educational, social, and cultural issues where we strive to spread community awareness about the importance of education"
+    }
+  },
+  "vision": {
+    "ar": "أن تكون مبادرة صوتنا يروي منصة تربوية مبتكرة تعزز الإبداع والموهبة لدى طلبة المدارس، وتساهم في بناء جيل واعٍ بالمعرفة والقيم والانتماء",
+    "en": "To be an innovative educational platform that enhances creativity and talent among school students and contributes to building a generation aware of knowledge, values, and belonging"
+  },
+  "mission": {
+    "ar": "تقديم محتوى تثقيفي وتربوي يسلط الضوء على إنجازات الطلبة، وينمي مهارات التواصل والتفكير الناقد لديهم، بما يواكب تطلعات التربية الحديثة ويعكس روح المشاركة الفاعلة ونشر الوعي المجتمعي بأهمية مواضيع تهم الطالب والمجتمع المحلي",
+    "en": "Providing educational content that highlights student achievements and develops their communication and critical thinking skills, in line with modern education aspirations and reflecting the spirit of active participation and spreading community awareness about topics of importance to students and the local community"
+  },
+  "episodes": {
+    "title": {
+      "ar": "الأنشطة والفعاليات",
+      "en": "Activities and Events"
+    }
+  },
+  "contact": {
+    "title": {
+      "ar": "اتصل بنا",
+      "en": "Contact Us"
+    }
+  },
+  "footer": {
+    "title": {
+      "ar": "مدرسة معاوية بن أبي سفيان الثانوية الشاملة للبنين",
+      "en": "Muawiyah bin Abi Sufyan Secondary School for Boys"
+    },
+    "description": {
+      "ar": "تأسست عام 1971م",
+      "en": "Established in 1971"
+    },
+    "copyright": {
+      "ar": "صوتنا يروي - جميع الحقوق محفوظة",
+      "en": "Sawtona Yarwee - All Rights Reserved"
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "leader": {
+    "name": {
+      "ar": "ناصر إبراهيم المكحل",
+      "en": "Nasser Ibrahim Al-Makhal"
+    },
+    "role": {
+      "ar": "رئيس فريق صوتنا يروي",
+      "en": "Sawtona Yarwee Team Leader"
+    },
+    "description": {
+      "ar": "يقود الفريق نحو تحقيق أهداف المبادرة في تطوير مهارات الطلاب وتعزيز روح الإبداع والتميز",
+      "en": "Leading the team towards achieving the initiative goals in developing student skills and enhancing the spirit of creativity and excellence"
+    },
+    "image": "https://via.placeholder.com/200x200?text=Leader"
+  },
+  "teachers": [
+    {
+      "name": {
+        "ar": "ناصر إبراهيم محمد المكحل",
+        "en": "Nasser Ibrahim Mohammed Al-Makhal"
+      },
+      "role": {
+        "ar": "معلم",
+        "en": "Teacher"
+      },
+      "image": "https://via.placeholder.com/150x150?text=Teacher"
+    },
+    {
+      "name": {
+        "ar": "حماد يوسف حماد الصويتي",
+        "en": "Hammad Youssef Hammad Al-Suwaiti"
+      },
+      "role": {
+        "ar": "معلم",
+        "en": "Teacher"
+      },
+      "image": "https://via.placeholder.com/150x150?text=Teacher"
+    },
+    {
+      "name": {
+        "ar": "أمجد طاهر محمود الشواهنة",
+        "en": "Amjad Taher Mahmoud Al-Shawahna"
+      },
+      "role": {
+        "ar": "معلم",
+        "en": "Teacher"
+      },
+      "image": "https://via.placeholder.com/150x150?text=Teacher"
+    },
+    {
+      "name": {
+        "ar": "وليد صالح يوسف صرصور",
+        "en": "Waleed Saleh Youssef Sarsour"
+      },
+      "role": {
+        "ar": "معلم",
+        "en": "Teacher"
+      },
+      "image": "https://via.placeholder.com/150x150?text=Teacher"
+    },
+    {
+      "name": {
+        "ar": "محمد زهير عبد المحيد فرعون",
+        "en": "Mohammed Zuhair Abdul Mohayyed Pharaoh"
+      },
+      "role": {
+        "ar": "معلم",
+        "en": "Teacher"
+      },
+      "image": "https://via.placeholder.com/150x150?text=Teacher"
+    }
+  ],
+  "students": [
+    {
+      "name": {
+        "ar": "أسامة أحمد زهير مسعود",
+        "en": "Osama Ahmed Zuhair Masoud"
+      },
+      "role": {
+        "ar": "طالب",
+        "en": "Student"
+      },
+      "image": "https://via.placeholder.com/150x150?text=Student"
+    },
+    {
+      "name": {
+        "ar": "عبد العزيز فؤاد محمد صبيح",
+        "en": "Abdul Aziz Fouad Mohammed Sabeeh"
+      },
+      "role": {
+        "ar": "طالب",
+        "en": "Student"
+      },
+      "image": "https://via.placeholder.com/150x150?text=Student"
+    }
+  ]
+}

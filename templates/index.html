@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="hero-title">
+                    {{ content.hero.title[lang] if content.hero and content.hero.title else ('صوتنا يروي… حكاية إبداعنا' if lang == 'ar' else 'Our Voice Tells... The Story of Our Creativity') }}
+                </h1>
+                <p class="hero-description">
+                    {{ content.hero.description[lang] if content.hero and content.hero.description else ('مبادرة تطوعية تعليمية إعلامية إرشادية تهدف إلى تنمية مهارات الطلاب والمعلمين في مجالات الحوار والإلقاء والتواصل' if lang == 'ar' else 'An educational media initiative aimed at developing students and teachers skills in dialogue, presentation, and communication') }}
+                </p>
+                <a href="{{ url_for('episodes') }}" class="btn btn-primary btn-lg">
+                    {{ content.hero.cta[lang] if content.hero and content.hero.cta else ('استمع للحلقات' if lang == 'ar' else 'Listen to Episodes') }}
+                </a>
+            </div>
+            <div class="col-md-4 text-center">
+                <img src="{{ url_for('static', filename='images/podcast-logo-black.png') }}" alt="Podcast Logo" class="hero-logo">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Episodes -->
+<section class="featured-episodes py-5">
+    <div class="container">
+        <h2 class="section-title text-center mb-5">
+            {{ content.featured.title[lang] if content.featured and content.featured.title else ('الحلقات المميزة' if lang == 'ar' else 'Featured Episodes') }}
+        </h2>
+        
+        <div class="row">
+            {% for episode in featured_episodes %}
+            <div class="col-md-4 mb-4">
+                <div class="episode-card">
+                    <div class="episode-image">
+                        <img src="{{ episode.cover_image or '/static/images/default-episode.jpg' }}" alt="{{ episode.title[lang] or episode.title.ar }}" class="img-fluid">
+                        <div class="play-overlay">
+                            <button class="play-btn" onclick="playEpisode('{{ episode.audio_url }}', '{{ episode.title[lang] or episode.title.ar }}')">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="episode-content">
+                        <h5 class="episode-title">{{ episode.title[lang] or episode.title.ar }}</h5>
+                        <p class="episode-description">{{ episode.description[lang] or episode.description.ar }}</p>
+                        <div class="episode-actions">
+                            <button class="btn btn-primary btn-sm" onclick="playEpisode('{{ episode.audio_url }}', '{{ episode.title[lang] or episode.title.ar }}')">
+                                <i class="fas fa-play"></i> {{ 'استمع الآن' if lang == 'ar' else 'Listen Now' }}
+                            </button>
+                            <a href="{{ episode.download_url }}" class="btn btn-outline-primary btn-sm" download>
+                                <i class="fas fa-download"></i> {{ 'تحميل' if lang == 'ar' else 'Download' }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- About Preview -->
+<section class="about-preview py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <h2 class="section-title">
+                    {{ content.about_preview.title[lang] if content.about_preview and content.about_preview.title else ('من نحن' if lang == 'ar' else 'About Us') }}
+                </h2>
+                <p class="lead">
+                    {{ content.about_preview.description[lang] if content.about_preview and content.about_preview.description else ('مدرسة معاوية بن أبي سفيان الثانوية الشاملة للبنين' if lang == 'ar' else 'Muawiyah bin Abi Sufyan Secondary School for Boys') }}
+                </p>
+                <p>
+                    {{ content.about_preview.mission[lang] if content.about_preview and content.about_preview.mission else ('نحرص من خلال مبادرة صوتنا يروي على نشر الوعي المجتمعي بأهمية التعليم والتربية' if lang == 'ar' else 'Through our Sawtona Yarwee initiative, we focus on spreading community awareness about the importance of education') }}
+                </p>
+                <a href="{{ url_for('about') }}" class="btn btn-outline-primary">
+                    {{ 'اقرأ المزيد' if lang == 'ar' else 'Learn More' }}
+                </a>
+            </div>
+            <div class="col-md-6">
+                <div class="values-grid">
+                    <div class="value-item">
+                        <i class="fas fa-lightbulb"></i>
+                        <h6>{{ 'الإبداع' if lang == 'ar' else 'Creativity' }}</h6>
+                    </div>
+                    <div class="value-item">
+                        <i class="fas fa-star"></i>
+                        <h6>{{ 'التميز' if lang == 'ar' else 'Excellence' }}</h6>
+                    </div>
+                    <div class="value-item">
+                        <i class="fas fa-heart"></i>
+                        <h6>{{ 'الانتماء' if lang == 'ar' else 'Belonging' }}</h6>
+                    </div>
+                    <div class="value-item">
+                        <i class="fas fa-users"></i>
+                        <h6>{{ 'التعاون' if lang == 'ar' else 'Cooperation' }}</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Audio Player (Fixed at bottom when playing) -->
+<div id="audioPlayer" class="audio-player">
+    <div class="container">
+        <div class="player-content">
+            <div class="player-info">
+                <span id="playerTitle">{{ 'اختر حلقة للاستماع' if lang == 'ar' else 'Select an episode to play' }}</span>
+            </div>
+            <div class="player-controls">
+                <button id="playPauseBtn" onclick="togglePlayPause()">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div id="progress" class="progress-fill"></div>
+                    </div>
+                    <div class="time-display">
+                        <span id="currentTime">00:00</span> / <span id="duration">00:00</span>
+                    </div>
+                </div>
+                <button onclick="closePlayer()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <audio id="audioElement"></audio>
+</div>
+{% endblock %}

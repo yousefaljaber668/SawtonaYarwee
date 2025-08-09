@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}{{ content.episodes.title[lang] if content.episodes and content.episodes.title else ('الحلقات' if lang == 'ar' else 'Episodes') }} - {{ super() }}{% endblock %}
+
+{% block content %}
+<!-- Episodes Header -->
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">
+            {{ content.episodes.title[lang] if content.episodes and content.episodes.title else ('الأنشطة والفعاليات' if lang == 'ar' else 'Activities and Events') }}
+        </h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ url_for('index') }}">{{ 'الرئيسية' if lang == 'ar' else 'Home' }}</a></li>
+                <li class="breadcrumb-item active">{{ 'الحلقات' if lang == 'ar' else 'Episodes' }}</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- Categories Filter -->
+<section class="categories-filter py-4 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="filter-buttons text-center">
+                    <a href="{{ url_for('episodes') }}" class="btn {{ 'btn-primary' if not current_category else 'btn-outline-primary' }} m-1">
+                        {{ 'جميع الحلقات' if lang == 'ar' else 'All Episodes' }}
+                    </a>
+                    {% for cat_key, cat_name in categories.items() %}
+                    <a href="{{ url_for('episodes', category=cat_key) }}" class="btn {{ 'btn-primary' if current_category == cat_key else 'btn-outline-primary' }} m-1">
+                        {{ cat_name[lang] if cat_name else cat_key }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Episodes Grid -->
+<section class="episodes-grid py-5">
+    <div class="container">
+        {% if episodes %}
+        <div class="row">
+            {% for episode in episodes %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="episode-card">
+                    <div class="episode-image">
+                        <img src="{{ episode.cover_image or 'https://via.placeholder.com/300x200?text=Episode' }}" alt="{{ episode.title[lang] or episode.title.ar }}" class="img-fluid">
+                        <div class="play-overlay">
+                            <button class="play-btn" onclick="playEpisode('{{ episode.audio_url }}', '{{ episode.title[lang] or episode.title.ar }}')">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                        <div class="episode-category">
+                            {{ categories[episode.category][lang] if episode.category in categories else episode.category }}
+                        </div>
+                    </div>
+                    <div class="episode-content">
+                        <h5 class="episode-title">{{ episode.title[lang] or episode.title.ar }}</h5>
+                        <p class="episode-description">{{ episode.description[lang] or episode.description.ar }}</p>
+                        <div class="episode-meta">
+                            <span class="episode-duration">
+                                <i class="fas fa-clock"></i> {{ episode.duration or '00:00' }}
+                            </span>
+                            <span class="episode-date">
+                                <i class="fas fa-calendar"></i> {{ episode.date or '' }}
+                            </span>
+                        </div>
+                        <div class="episode-actions">
+                            <button class="btn btn-primary btn-sm" onclick="playEpisode('{{ episode.audio_url }}', '{{ episode.title[lang] or episode.title.ar }}')">
+                                <i class="fas fa-play"></i> {{ 'استمع الآن' if lang == 'ar' else 'Listen Now' }}
+                            </button>
+                            <a href="{{ episode.download_url or '#' }}" class="btn btn-outline-primary btn-sm" download>
+                                <i class="fas fa-download"></i> {{ 'تحميل' if lang == 'ar' else 'Download' }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-podcast fa-3x text-muted mb-3"></i>
+            <h4>{{ 'لا توجد حلقات متاحة حالياً' if lang == 'ar' else 'No episodes available currently' }}</h4>
+            <p class="text-muted">{{ 'يرجى المراجعة لاحقاً للاطلاع على الحلقات الجديدة' if lang == 'ar' else 'Please check back later for new episodes' }}</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Audio Player (Fixed at bottom when playing) -->
+<div id="audioPlayer" class="audio-player">
+    <div class="container">
+        <div class="player-content">
+            <div class="player-info">
+                <span id="playerTitle">{{ 'اختر حلقة للاستماع' if lang == 'ar' else 'Select an episode to play' }}</span>
+            </div>
+            <div class="player-controls">
+                <button id="playPauseBtn" onclick="togglePlayPause()">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div id="progress" class="progress-fill"></div>
+                    </div>
+                    <div class="time-display">
+                        <span id="currentTime">00:00</span> / <span id="duration">00:00</span>
+                    </div>
+                </div>
+                <button onclick="closePlayer()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <audio id="audioElement"></audio>
+</div>
+{% endblock %}

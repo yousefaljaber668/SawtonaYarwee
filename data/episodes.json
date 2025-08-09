@@ -1,0 +1,85 @@
+{
+  "categories": {
+    "values_belonging": {
+      "ar": "قيم وانتماء",
+      "en": "Values and Belonging"
+    },
+    "vocational_education": {
+      "ar": "التعليم المهني والتقني",
+      "en": "Vocational and Technical Education"
+    },
+    "academic_tracks": {
+      "ar": "المسار الأكاديمي والحقول",
+      "en": "Academic Tracks and Fields"
+    },
+    "educational_cultural": {
+      "ar": "شؤون تربوية وثقافية",
+      "en": "Educational and Cultural Affairs"
+    },
+    "self_development": {
+      "ar": "تطوير الذات",
+      "en": "Self Development"
+    },
+    "social_awareness": {
+      "ar": "اجتماعي توعوي",
+      "en": "Social Awareness"
+    },
+    "various_activities": {
+      "ar": "نشاطات متنوعة",
+      "en": "Various Activities"
+    }
+  },
+  "episodes": [
+    {
+      "id": 1,
+      "title": {
+        "ar": "أهمية القيم في حياة الطالب",
+        "en": "The Importance of Values in Student Life"
+      },
+      "description": {
+        "ar": "حلقة تناقش دور القيم الأساسية في تشكيل شخصية الطالب وتوجيه سلوكه نحو الأفضل",
+        "en": "An episode discussing the role of core values in shaping student personality and guiding behavior for the better"
+      },
+      "category": "values_belonging",
+      "duration": "25:30",
+      "date": "2024-01-15",
+      "cover_image": "https://via.placeholder.com/300x200?text=Values+Episode",
+      "audio_url": "https://www.soundjay.com/misc/sounds/bell-ringing-05.wav",
+      "download_url": "#"
+    },
+    {
+      "id": 2,
+      "title": {
+        "ar": "مستقبل التعليم المهني في الأردن",
+        "en": "The Future of Vocational Education in Jordan"
+      },
+      "description": {
+        "ar": "استكشاف فرص التعليم المهني والتقني ودوره في بناء اقتصاد المعرفة في المملكة",
+        "en": "Exploring vocational and technical education opportunities and their role in building the knowledge economy in the Kingdom"
+      },
+      "category": "vocational_education",
+      "duration": "30:45",
+      "date": "2024-01-10",
+      "cover_image": "https://via.placeholder.com/300x200?text=Vocational+Education",
+      "audio_url": "https://www.soundjay.com/misc/sounds/bell-ringing-05.wav",
+      "download_url": "#"
+    },
+    {
+      "id": 3,
+      "title": {
+        "ar": "اختيار التخصص الجامعي المناسب",
+        "en": "Choosing the Right University Major"
+      },
+      "description": {
+        "ar": "دليل شامل لمساعدة طلاب الثانوية العامة في اختيار التخصص الجامعي المناسب لقدراتهم وميولهم",
+        "en": "A comprehensive guide to help high school students choose the right university major for their abilities and interests"
+      },
+      "category": "academic_tracks",
+      "duration": "28:15",
+      "date": "2024-01-05",
+      "cover_image": "https://via.placeholder.com/300x200?text=University+Major",
+      "audio_url": "https://www.soundjay.com/misc/sounds/bell-ringing-05.wav",
+      "download_url": "#"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block title %}{{ content.contact.title[lang] if content.contact and content.contact.title else ('اتصل بنا' if lang == 'ar' else 'Contact Us') }} - {{ super() }}{% endblock %}
+
+{% block content %}
+<!-- Contact Header -->
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">
+            {{ content.contact.title[lang] if content.contact and content.contact.title else ('اتصل بنا' if lang == 'ar' else 'Contact Us') }}
+        </h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ url_for('index') }}">{{ 'الرئيسية' if lang == 'ar' else 'Home' }}</a></li>
+                <li class="breadcrumb-item active">{{ 'اتصل بنا' if lang == 'ar' else 'Contact Us' }}</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- Contact Information -->
+<section class="contact-info py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <h4>{{ 'معلومات المدرسة' if lang == 'ar' else 'School Information' }}</h4>
+                    <h5>{{ 'مدرسة معاوية بن أبي سفيان الثانوية الشاملة للبنين' if lang == 'ar' else 'Muawiyah bin Abi Sufyan Secondary School for Boys' }}</h5>
+                    <p>{{ 'تأسست عام 1971م' if lang == 'ar' else 'Established in 1971' }}</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h4>{{ 'معلومات الاتصال' if lang == 'ar' else 'Contact Information' }}</h4>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+962 5 312 7247</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>0799618750</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Social Media & Channels -->
+<section class="social-channels py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title text-center mb-5">
+            {{ 'تابعونا على وسائل التواصل الاجتماعي' if lang == 'ar' else 'Follow Us on Social Media' }}
+        </h2>
+        
+        <div class="row">
+            <!-- Facebook -->
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="social-card">
+                    <div class="social-icon facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                    <h5>{{ 'فيس بوك' if lang == 'ar' else 'Facebook' }}</h5>
+                    <p>{{ 'قناة صوتنا يروي' if lang == 'ar' else 'Sawtona Yarwee Channel' }}</p>
+                    <a href="https://www.facebook.com/share/1CFZToEk8k/" target="_blank" class="btn btn-outline-primary btn-sm">
+                        {{ 'زيارة الصفحة' if lang == 'ar' else 'Visit Page' }}
+                    </a>
+                    <!-- QR Code for Facebook -->
+                    <div class="qr-code mt-3">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://www.facebook.com/share/1CFZToEk8k/" alt="Facebook QR Code" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- YouTube -->
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="social-card">
+                    <div class="social-icon youtube">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <h5>{{ 'يوتيوب' if lang == 'ar' else 'YouTube' }}</h5>
+                    <p>{{ 'قناة صوتنا يروي' if lang == 'ar' else 'Sawtona Yarwee Channel' }}</p>
+                    <a href="https://youtube.com/channel/UCV5mCTOjmuHpjKrMEYaUcUA?si=cJsG5cfb1E2GgY9U" target="_blank" class="btn btn-outline-primary btn-sm">
+                        {{ 'مشاهدة القناة' if lang == 'ar' else 'Watch Channel' }}
+                    </a>
+                </div>
+            </div>
+            
+            <!-- WhatsApp Channel -->
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="social-card">
+                    <div class="social-icon whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h5>{{ 'واتساب' if lang == 'ar' else 'WhatsApp' }}</h5>
+                    <p>{{ 'قناة صوتنا يروي' if lang == 'ar' else 'Sawtona Yarwee Channel' }}</p>
+                    <a href="https://whatsapp.com/channel/0029VaxoXBG3bbUwKe8pkH1R" target="_blank" class="btn btn-outline-primary btn-sm">
+                        {{ 'انضم للقناة' if lang == 'ar' else 'Join Channel' }}
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Messenger -->
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="social-card">
+                    <div class="social-icon messenger">
+                        <i class="fab fa-facebook-messenger"></i>
+                    </div>
+                    <h5>{{ 'مسنجر' if lang == 'ar' else 'Messenger' }}</h5>
+                    <p>{{ 'قناة المدرسة' if lang == 'ar' else 'School Channel' }}</p>
+                    <a href="https://www.messenger.com/channel/School.Muawiyah.Secondary.Boys" target="_blank" class="btn btn-outline-primary btn-sm">
+                        {{ 'التواصل' if lang == 'ar' else 'Connect' }}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Parents Corner -->
+<section class="parents-corner py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 mx-auto text-center">
+                <h2 class="section-title">
+                    {{ 'ركن أولياء الأمور' if lang == 'ar' else 'Parents Corner' }}
+                </h2>
+                <p class="lead">
+                    {{ 'نرحب بتواصل أولياء الأمور معنا للاستفسار عن أنشطة أبنائهم ومشاركتهم في المبادرة' if lang == 'ar' else 'We welcome parents to contact us to inquire about their children activities and participation in the initiative' }}
+                </p>
+                <div class="parent-contact-options">
+                    <a href="tel:+96253127247" class="btn btn-primary btn-lg me-3 mb-2">
+                        <i class="fas fa-phone"></i> {{ 'اتصل بنا' if lang == 'ar' else 'Call Us' }}
+                    </a>
+                    <a href="https://wa.me/962799618750" target="_blank" class="btn btn-success btn-lg mb-2">
+                        <i class="fab fa-whatsapp"></i> {{ 'واتساب' if lang == 'ar' else 'WhatsApp' }}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Preview -->
+<section class="gallery-preview py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title text-center mb-5">
+            {{ 'معرض الصور والفيديوهات' if lang == 'ar' else 'Photo and Video Gallery' }}
+        </h2>
+        
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/300x200?text=School+Activity" alt="School Activity" class="img-fluid rounded">
+                    <div class="gallery-overlay">
+                        <h6>{{ 'أنشطة المدرسة' if lang == 'ar' else 'School Activities' }}</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/300x200?text=Podcast+Recording" alt="Podcast Recording" class="img-fluid rounded">
+                    <div class="gallery-overlay">
+                        <h6>{{ 'تسجيل البودكاست' if lang == 'ar' else 'Podcast Recording' }}</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/300x200?text=Student+Event" alt="Student Event" class="img-fluid rounded">
+                    <div class="gallery-overlay">
+                        <h6>{{ 'فعاليات الطلاب' if lang == 'ar' else 'Student Events' }}</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center">
+            <button class="btn btn-outline-primary btn-lg">
+                {{ 'عرض المزيد' if lang == 'ar' else 'View More' }}
+            </button>
+        </div>
+    </div>
+</section>
+{% endblock %}
