@@ -138,6 +138,21 @@ body {
     border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
+/* RTL navbar alignment */
+[dir="rtl"] .navbar-toggler {
+    margin-left: auto;
+    margin-right: 0;
+}
+
+[dir="rtl"] .navbar-nav {
+    text-align: right;
+}
+
+[dir="rtl"] .language-toggle {
+    margin-right: auto;
+    margin-left: 0;
+}
+
 /* Page Header */
 .page-header {
     background: linear-gradient(135deg, var(--jordan-green) 0%, var(--jordan-red) 100%);
