@@ -138,7 +138,7 @@
         <div class="row">
             <div class="col-md-4 mb-4">
                 <div class="gallery-item">
-                    <img src="https://via.placeholder.com/300x200?text=School+Activity" alt="School Activity" class="img-fluid rounded">
+                    <img src="{{ url_for('static', filename='images/placeholder-activity.svg') }}" alt="School Activity" class="img-fluid rounded">
                     <div class="gallery-overlay">
                         <h6>{{ 'أنشطة المدرسة' if lang == 'ar' else 'School Activities' }}</h6>
                     </div>
@@ -146,7 +146,7 @@
             </div>
             <div class="col-md-4 mb-4">
                 <div class="gallery-item">
-                    <img src="https://via.placeholder.com/300x200?text=Podcast+Recording" alt="Podcast Recording" class="img-fluid rounded">
+                    <img src="{{ url_for('static', filename='images/placeholder-recording.svg') }}" alt="Podcast Recording" class="img-fluid rounded">
                     <div class="gallery-overlay">
                         <h6>{{ 'تسجيل البودكاست' if lang == 'ar' else 'Podcast Recording' }}</h6>
                     </div>
@@ -154,7 +154,7 @@
             </div>
             <div class="col-md-4 mb-4">
                 <div class="gallery-item">
-                    <img src="https://via.placeholder.com/300x200?text=Student+Event" alt="Student Event" class="img-fluid rounded">
+                    <img src="{{ url_for('static', filename='images/placeholder-event.svg') }}" alt="Student Event" class="img-fluid rounded">
                     <div class="gallery-overlay">
                         <h6>{{ 'فعاليات الطلاب' if lang == 'ar' else 'Student Events' }}</h6>
                     </div>

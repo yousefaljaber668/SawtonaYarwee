@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+    <rect width="300" height="200" fill="#e9ecef"/>
+    <circle cx="150" cy="100" r="40" fill="#007A3D"/>
+    <circle cx="150" cy="100" r="15" fill="#ffffff"/>
+    <rect x="135" y="130" width="30" height="20" fill="#6c757d" rx="3"/>
+    <text x="150" y="170" text-anchor="middle" fill="#495057" font-family="Arial, sans-serif" font-size="12">Recording</text>
+</svg>

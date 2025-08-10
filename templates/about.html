@@ -93,7 +93,7 @@
             <div class="row align-items-center">
                 <div class="col-md-3 text-center">
                     <div class="team-photo">
-                        <img src="https://via.placeholder.com/200x200?text=Leader" alt="Team Leader" class="img-fluid rounded-circle">
+                        <img src="{{ url_for('static', filename='images/placeholder-person.svg') }}" alt="Team Leader" class="img-fluid rounded-circle">
                     </div>
                 </div>
                 <div class="col-md-9">
@@ -122,7 +122,7 @@
                 <div class="col-md-6 col-lg-4 mb-4">
                     <div class="team-card">
                         <div class="team-photo">
-                            <img src="https://via.placeholder.com/150x150?text=Teacher" alt="{{ teacher.name_ar }}" class="img-fluid rounded-circle">
+                            <img src="{{ url_for('static', filename='images/placeholder-person.svg') }}" alt="{{ teacher.name_ar }}" class="img-fluid rounded-circle">
                         </div>
                         <div class="team-info">
                             <h5 class="team-name">{{ teacher['name_' + lang] }}</h5>
@@ -147,7 +147,7 @@
                 <div class="col-md-6 col-lg-4 mb-4">
                     <div class="team-card">
                         <div class="team-photo">
-                            <img src="https://via.placeholder.com/150x150?text=Student" alt="{{ student.name_ar }}" class="img-fluid rounded-circle">
+                            <img src="{{ url_for('static', filename='images/placeholder-person.svg') }}" alt="{{ student.name_ar }}" class="img-fluid rounded-circle">
                         </div>
                         <div class="team-info">
                             <h5 class="team-name">{{ student['name_' + lang] }}</h5>
