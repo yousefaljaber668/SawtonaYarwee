@@ -132,6 +132,12 @@ body {
     font-size: 0.875rem;
 }
 
+.navbar-toggler {
+    margin: 0.5rem 0;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
 /* Page Header */
 .page-header {
     background: linear-gradient(135deg, var(--jordan-green) 0%, var(--jordan-red) 100%);
