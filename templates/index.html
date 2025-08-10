@@ -12,7 +12,7 @@
                 <p class="hero-description">
                     {{ content.hero.description[lang] if content.hero and content.hero.description else ('مبادرة تطوعية تعليمية إعلامية إرشادية تهدف إلى تنمية مهارات الطلاب والمعلمين في مجالات الحوار والإلقاء والتواصل' if lang == 'ar' else 'An educational media initiative aimed at developing students and teachers skills in dialogue, presentation, and communication') }}
                 </p>
-                <a href="{{ url_for('episodes') }}" class="btn btn-primary btn-lg">
+                <a href="{{ url_for('episodes') }}" class="btn btn-dark btn-lg">
                     {{ content.hero.cta[lang] if content.hero and content.hero.cta else ('استمع للحلقات' if lang == 'ar' else 'Listen to Episodes') }}
                 </a>
             </div>
@@ -46,10 +46,10 @@
                         <h5 class="episode-title">{{ episode.title[lang] or episode.title.ar }}</h5>
                         <p class="episode-description">{{ episode.description[lang] or episode.description.ar }}</p>
                         <div class="episode-actions">
-                            <button class="btn btn-primary btn-sm" onclick="playEpisode('{{ episode.audio_url }}', '{{ episode.title[lang] or episode.title.ar }}')">
+                            <button class="btn btn-dark btn-sm" onclick="playEpisode('{{ episode.audio_url }}', '{{ episode.title[lang] or episode.title.ar }}')">
                                 <i class="fas fa-play"></i> {{ 'استمع الآن' if lang == 'ar' else 'Listen Now' }}
                             </button>
-                            <a href="{{ episode.download_url }}" class="btn btn-outline-primary btn-sm" download>
+                            <a href="{{ episode.download_url }}" class="btn btn-outline-dark btn-sm" download>
                                 <i class="fas fa-download"></i> {{ 'تحميل' if lang == 'ar' else 'Download' }}
                             </a>
                         </div>
@@ -75,7 +75,7 @@
                 <p>
                     {{ content.about_preview.mission[lang] if content.about_preview and content.about_preview.mission else ('نحرص من خلال مبادرة صوتنا يروي على نشر الوعي المجتمعي بأهمية التعليم والتربية' if lang == 'ar' else 'Through our Sawtona Yarwee initiative, we focus on spreading community awareness about the importance of education') }}
                 </p>
-                <a href="{{ url_for('about') }}" class="btn btn-outline-primary">
+                <a href="{{ url_for('about') }}" class="btn btn-outline-dark">
                     {{ 'اقرأ المزيد' if lang == 'ar' else 'Learn More' }}
                 </a>
             </div>

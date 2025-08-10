@@ -85,7 +85,7 @@ body {
 .stars-decoration {
     position: absolute;
     bottom: 0;
-    left: 0;
+    left: -23px;
     right: 0;
     height: 20px;
     background-color: var(--jordan-white);
