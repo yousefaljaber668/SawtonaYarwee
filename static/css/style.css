@@ -65,7 +65,7 @@ body {
 }
 
 .podcast-logo {
-    max-height: 100px;
+    max-height: 140px;
     filter: drop-shadow(0 0 0 white) drop-shadow(1px 0 0 white) drop-shadow(-1px 0 0 white) drop-shadow(0 1px 0 white) drop-shadow(0 -1px 0 white);
 }
 
