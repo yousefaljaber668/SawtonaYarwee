@@ -89,7 +89,7 @@ body {
     right: 0;
     height: 20px;
     background-color: var(--jordan-white);
-    background-image: url('/static/images/stars.png');
+    background-image: url('/static/images/stars-pattern.png');
     background-repeat: repeat-x;
     background-position: center bottom;
     background-size: auto 20px;
