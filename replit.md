@@ -8,6 +8,14 @@ Sawtona Yarwee is a bilingual (Arabic/English) web platform for Muawiyah bin Abi
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes (January 2025)
+
+- Fixed logo positioning: School logo on right, Sawtona Yarwee logo on left as specified in requirements
+- Added proper logo assets from attached files to static/images directory
+- Removed Parents Corner section from contact page as requested
+- Created default SVG episode cover with project branding
+- Corrected header layout for both Arabic RTL and English LTR directions
+
 ## System Architecture
 
 ### Frontend Architecture

@@ -47,7 +47,7 @@
             <div class="col-md-6 col-lg-4 mb-4">
                 <div class="episode-card">
                     <div class="episode-image">
-                        <img src="{{ episode.cover_image or 'https://via.placeholder.com/300x200?text=Episode' }}" alt="{{ episode.title[lang] or episode.title.ar }}" class="img-fluid">
+                        <img src="{{ episode.cover_image or url_for('static', filename='images/default-episode.svg') }}" alt="{{ episode.title[lang] or episode.title.ar }}" class="img-fluid">
                         <div class="play-overlay">
                             <button class="play-btn" onclick="playEpisode('{{ episode.audio_url }}', '{{ episode.title[lang] or episode.title.ar }}')">
                                 <i class="fas fa-play"></i>

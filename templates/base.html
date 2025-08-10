@@ -19,9 +19,9 @@
     <header class="header">
         <div class="container">
             <div class="row align-items-center py-3">
-                <!-- School Logo (Right) -->
-                <div class="col-md-3 text-{{ 'start' if lang == 'ar' else 'end' }}">
-                    <img src="{{ url_for('static', filename='images/school-logo.png') }}" alt="School Logo" class="logo school-logo">
+                <!-- Podcast Logo (Left in LTR, Right in RTL) -->
+                <div class="col-md-3 text-start">
+                    <img src="{{ url_for('static', filename='images/podcast-logo-white.png') }}" alt="Sawtona Yarwee Logo" class="logo podcast-logo">
                 </div>
                 
                 <!-- Main Title (Center) -->
@@ -30,9 +30,9 @@
                     <p class="subtitle">{{ content.subtitle[lang] if content.subtitle else 'حكاية إبداعنا' }}</p>
                 </div>
                 
-                <!-- Podcast Logo (Left) -->
-                <div class="col-md-3 text-{{ 'end' if lang == 'ar' else 'start' }}">
-                    <img src="{{ url_for('static', filename='images/podcast-logo-white.png') }}" alt="Podcast Logo" class="logo podcast-logo">
+                <!-- School Logo (Right in LTR, Left in RTL) -->
+                <div class="col-md-3 text-end">
+                    <img src="{{ url_for('static', filename='images/school-logo.png') }}" alt="School Logo" class="logo school-logo">
                 </div>
             </div>
         </div>
