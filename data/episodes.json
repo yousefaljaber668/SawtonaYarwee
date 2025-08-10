@@ -43,7 +43,7 @@
       "category": "values_belonging",
       "duration": "25:30",
       "date": "2024-01-15",
-      "cover_image": "https://via.placeholder.com/300x200?text=Values+Episode",
+      "cover_image": "/static/images/default-episode.svg",
       "audio_url": "https://www.soundjay.com/misc/sounds/bell-ringing-05.wav",
       "download_url": "#"
     },
@@ -60,7 +60,7 @@
       "category": "vocational_education",
       "duration": "30:45",
       "date": "2024-01-10",
-      "cover_image": "https://via.placeholder.com/300x200?text=Vocational+Education",
+      "cover_image": "/static/images/default-episode.svg",
       "audio_url": "https://www.soundjay.com/misc/sounds/bell-ringing-05.wav",
       "download_url": "#"
     },
@@ -77,7 +77,7 @@
       "category": "academic_tracks",
       "duration": "28:15",
       "date": "2024-01-05",
-      "cover_image": "https://via.placeholder.com/300x200?text=University+Major",
+      "cover_image": "/static/images/placeholder-university.svg",
       "audio_url": "https://www.soundjay.com/misc/sounds/bell-ringing-05.wav",
       "download_url": "#"
     }

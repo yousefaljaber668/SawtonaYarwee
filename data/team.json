@@ -12,7 +12,7 @@
       "ar": "يقود الفريق نحو تحقيق أهداف المبادرة في تطوير مهارات الطلاب وتعزيز روح الإبداع والتميز",
       "en": "Leading the team towards achieving the initiative goals in developing student skills and enhancing the spirit of creativity and excellence"
     },
-    "image": "https://via.placeholder.com/200x200?text=Leader"
+    "image": "/static/images/placeholder-person.svg"
   },
   "teachers": [
     {
@@ -24,7 +24,7 @@
         "ar": "معلم",
         "en": "Teacher"
       },
-      "image": "https://via.placeholder.com/150x150?text=Teacher"
+      "image": "/static/images/placeholder-person.svg"
     },
     {
       "name": {
@@ -35,7 +35,7 @@
         "ar": "معلم",
         "en": "Teacher"
       },
-      "image": "https://via.placeholder.com/150x150?text=Teacher"
+      "image": "/static/images/placeholder-person.svg"
     },
     {
       "name": {
@@ -46,7 +46,7 @@
         "ar": "معلم",
         "en": "Teacher"
       },
-      "image": "https://via.placeholder.com/150x150?text=Teacher"
+      "image": "/static/images/placeholder-person.svg"
     },
     {
       "name": {
@@ -57,7 +57,7 @@
         "ar": "معلم",
         "en": "Teacher"
       },
-      "image": "https://via.placeholder.com/150x150?text=Teacher"
+      "image": "/static/images/placeholder-person.svg"
     },
     {
       "name": {
@@ -68,7 +68,7 @@
         "ar": "معلم",
         "en": "Teacher"
       },
-      "image": "https://via.placeholder.com/150x150?text=Teacher"
+      "image": "/static/images/placeholder-person.svg"
     }
   ],
   "students": [
@@ -81,7 +81,7 @@
         "ar": "طالب",
         "en": "Student"
       },
-      "image": "https://via.placeholder.com/150x150?text=Student"
+      "image": "/static/images/placeholder-person.svg"
     },
     {
       "name": {
@@ -92,7 +92,7 @@
         "ar": "طالب",
         "en": "Student"
       },
-      "image": "https://via.placeholder.com/150x150?text=Student"
+      "image": "/static/images/placeholder-person.svg"
     }
   ]
 }
