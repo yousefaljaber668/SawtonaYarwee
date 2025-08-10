@@ -88,11 +88,11 @@ body {
     left: 0;
     right: 0;
     height: 20px;
-    background: var(--jordan-white);
-    background-image: url('/static/images/Stars_1754775446004.png');
+    background-color: var(--jordan-white);
+    background-image: url('/static/images/stars.png');
     background-repeat: repeat-x;
     background-position: center bottom;
-    background-size: auto 100%;
+    background-size: auto 20px;
     overflow: hidden;
 }
 
