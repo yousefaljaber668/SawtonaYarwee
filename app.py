@@ -165,6 +165,30 @@ def episodes(category=None):
                          categories=categories,
                          current_category=category)
 
+@app.route('/episode/<int:episode_id>')
+def episode_detail(episode_id):
+    """Individual episode detail page"""
+    lang = session.get('language', 'ar')
+    content = load_json_data('content.json')
+    
+    # Get episode from database
+    episode = Episode.query.filter_by(id=episode_id, is_published=True).first()
+    if not episode:
+        flash('Episode not found', 'error')
+        return redirect(url_for('episodes'))
+    
+    episode_data = episode.to_dict()
+    
+    # Get categories from database
+    categories_data = Category.query.filter_by(is_active=True).all()
+    categories = {cat.slug: cat.to_dict() for cat in categories_data}
+    
+    return render_template('episode_detail.html',
+                         lang=lang,
+                         content=content,
+                         episode=episode_data,
+                         categories=categories)
+
 @app.route('/contact')
 def contact():
     lang = session.get('language', 'ar')

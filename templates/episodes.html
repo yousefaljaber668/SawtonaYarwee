@@ -49,13 +49,15 @@
                     <div class="episode-image">
                         <img src="{{ episode.cover_image or url_for('static', filename='images/default-episode.svg') }}" alt="{{ episode.title[lang] or episode.title.ar }}" class="img-fluid">
                         <div class="play-overlay">
-                            <button class="play-btn" onclick="playEpisode('{{ episode.media_url }}', '{{ episode.title[lang] or episode.title.ar }}', '{{ episode.media_type }}')">
-                                {% if episode.media_type == 'video' or episode.media_type == 'youtube' or episode.media_type == 'facebook' %}
+                            {% if episode.media_type in ['youtube', 'facebook'] %}
+                                <a href="/episode/{{ episode.id }}" class="play-btn">
                                     <i class="fas fa-play"></i>
-                                {% else %}
+                                </a>
+                            {% else %}
+                                <button class="play-btn" onclick="playEpisode('{{ episode.media_url }}', '{{ episode.title[lang] or episode.title.ar }}', '{{ episode.media_type }}')">
                                     <i class="fas fa-play"></i>
-                                {% endif %}
-                            </button>
+                                </button>
+                            {% endif %}
                         </div>
                         <div class="episode-category">
                             {{ categories[episode.category][lang] if episode.category in categories else episode.category }}
@@ -73,13 +75,19 @@
                             </span>
                         </div>
                         <div class="episode-actions">
-                            <button class="btn btn-dark btn-sm" onclick="playEpisode('{{ episode.media_url }}', '{{ episode.title[lang] or episode.title.ar }}', '{{ episode.media_type }}')">
-                                {% if episode.media_type == 'video' or episode.media_type == 'youtube' or episode.media_type == 'facebook' %}
+                            {% if episode.media_type in ['youtube', 'facebook'] %}
+                                <a href="/episode/{{ episode.id }}" class="btn btn-dark btn-sm">
                                     <i class="fas fa-play"></i> {{ 'شاهد الآن' if lang == 'ar' else 'Watch Now' }}
-                                {% else %}
-                                    <i class="fas fa-play"></i> {{ 'استمع الآن' if lang == 'ar' else 'Listen Now' }}
-                                {% endif %}
-                            </button>
+                                </a>
+                            {% else %}
+                                <button class="btn btn-dark btn-sm" onclick="playEpisode('{{ episode.media_url }}', '{{ episode.title[lang] or episode.title.ar }}', '{{ episode.media_type }}')">
+                                    {% if episode.media_type == 'video' %}
+                                        <i class="fas fa-play"></i> {{ 'شاهد الآن' if lang == 'ar' else 'Watch Now' }}
+                                    {% else %}
+                                        <i class="fas fa-play"></i> {{ 'استمع الآن' if lang == 'ar' else 'Listen Now' }}
+                                    {% endif %}
+                                </button>
+                            {% endif %}
                             {% if episode.media_type in ['audio', 'video'] %}
                                 <a href="{{ episode.media_url }}" class="btn btn-outline-dark btn-sm" download>
                                     <i class="fas fa-download"></i> {{ 'تحميل' if lang == 'ar' else 'Download' }}

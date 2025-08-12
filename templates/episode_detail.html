@@ -19,7 +19,7 @@
                             </span>
                         {% endif %}
                     </div>
-                    <h1 class="episode-title mb-3">{{ episode.title[lang] }}</h1>
+                    <h1 class="episode-title mb-3">{{ episode.title[lang] or episode.title.ar }}</h1>
                     <p class="episode-meta text-muted">
                         <i class="fas fa-calendar me-2"></i>
                         {{ episode.publish_date }}
@@ -33,7 +33,7 @@
                 <div class="episode-description mt-4">
                     <h4>{{ 'وصف الحلقة' if lang == 'ar' else 'Episode Description' }}</h4>
                     <div class="description-content">
-                        {{ episode.description[lang]|safe }}
+                        {{ episode.description[lang] or episode.description.ar }}
                     </div>
                 </div>
                 
@@ -68,7 +68,7 @@
                 <div class="episode-sidebar">
                     <!-- Episode Cover -->
                     <div class="episode-cover mb-4">
-                        <img src="{{ episode.cover_image }}" alt="{{ episode.title[lang] }}" class="img-fluid rounded">
+                        <img src="{{ episode.cover_image or url_for('static', filename='images/default-episode.svg') }}" alt="{{ episode.title[lang] or episode.title.ar }}" class="img-fluid rounded">
                     </div>
                     
                     <!-- Episode Info -->
