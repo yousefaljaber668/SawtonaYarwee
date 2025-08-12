@@ -27,9 +27,9 @@
                     <a href="{{ url_for('episodes') }}" class="btn {{ 'btn-dark' if not current_category else 'btn-outline-dark' }} m-1">
                         {{ 'جميع الحلقات' if lang == 'ar' else 'All Episodes' }}
                     </a>
-                    {% for cat_key, cat_name in categories.items() %}
+                    {% for cat_key, cat_data in categories.items() %}
                     <a href="{{ url_for('episodes', category=cat_key) }}" class="btn {{ 'btn-dark' if current_category == cat_key else 'btn-outline-dark' }} m-1">
-                        {{ cat_name[lang] if cat_name else cat_key }}
+                        {{ cat_data.name[lang] if cat_data and cat_data.name else cat_key }}
                     </a>
                     {% endfor %}
                 </div>
@@ -60,7 +60,7 @@
                             {% endif %}
                         </div>
                         <div class="episode-category">
-                            {{ categories[episode.category][lang] if episode.category in categories else episode.category }}
+                            {{ categories[episode.category].name[lang] if episode.category in categories and categories[episode.category].name else episode.category }}
                         </div>
                     </div>
                     <div class="episode-content">
