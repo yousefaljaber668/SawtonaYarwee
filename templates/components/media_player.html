@@ -1,0 +1,146 @@
+<!-- Multimedia Player Component -->
+<div class="media-player-container mb-4" data-episode-id="{{ episode.id }}">
+    {% if episode.media_type == 'audio' %}
+        <!-- Audio Player -->
+        <div class="audio-player">
+            <audio id="audio-{{ episode.id }}" class="w-100" controls preload="metadata">
+                <source src="{{ episode.media_url }}" type="audio/mpeg">
+                <source src="{{ episode.media_url }}" type="audio/wav">
+                <source src="{{ episode.media_url }}" type="audio/ogg">
+                <p class="text-muted">{{ 'متصفحك لا يدعم تشغيل الملفات الصوتية' if lang == 'ar' else 'Your browser does not support audio playback' }}</p>
+            </audio>
+        </div>
+        
+    {% elif episode.media_type == 'video' %}
+        <!-- Video Player -->
+        <div class="video-player">
+            <video id="video-{{ episode.id }}" class="w-100" controls preload="metadata" style="max-height: 500px;">
+                <source src="{{ episode.media_url }}" type="video/mp4">
+                <source src="{{ episode.media_url }}" type="video/webm">
+                <p class="text-muted">{{ 'متصفحك لا يدعم تشغيل الفيديو' if lang == 'ar' else 'Your browser does not support video playback' }}</p>
+            </video>
+        </div>
+        
+    {% elif episode.media_type == 'youtube' %}
+        <!-- YouTube Embed -->
+        <div class="youtube-player">
+            <div class="ratio ratio-16x9">
+                <iframe src="{{ episode.embed_url }}" 
+                        title="{{ episode.title[lang] }}"
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+        
+    {% elif episode.media_type == 'facebook' %}
+        <!-- Facebook Video Embed -->
+        <div class="facebook-player">
+            <div class="ratio ratio-16x9">
+                <iframe src="{{ episode.embed_url }}" 
+                        title="{{ episode.title[lang] }}"
+                        frameborder="0" 
+                        allowfullscreen="true" 
+                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                </iframe>
+            </div>
+        </div>
+        
+    {% else %}
+        <!-- Fallback for unknown media types -->
+        <div class="media-fallback p-4 bg-light rounded text-center">
+            <i class="fas fa-exclamation-triangle fa-2x text-warning mb-3"></i>
+            <h5>{{ 'نوع الوسائط غير مدعوم' if lang == 'ar' else 'Unsupported Media Type' }}</h5>
+            <p class="text-muted">
+                {{ 'لا يمكن تشغيل هذا النوع من الوسائط' if lang == 'ar' else 'This media type cannot be played' }}
+            </p>
+            <a href="{{ episode.media_url }}" target="_blank" class="btn btn-outline-primary">
+                <i class="fas fa-external-link-alt me-2"></i>
+                {{ 'فتح في نافذة جديدة' if lang == 'ar' else 'Open in New Window' }}
+            </a>
+        </div>
+    {% endif %}
+    
+    <!-- Media Controls and Info -->
+    <div class="media-info mt-3">
+        <div class="row align-items-center">
+            <div class="col">
+                <div class="d-flex align-items-center">
+                    <!-- Media Type Badge -->
+                    {% if episode.media_type == 'audio' %}
+                        <span class="badge bg-primary me-2">
+                            <i class="fas fa-music me-1"></i>{{ 'صوتي' if lang == 'ar' else 'Audio' }}
+                        </span>
+                    {% elif episode.media_type == 'video' %}
+                        <span class="badge bg-success me-2">
+                            <i class="fas fa-video me-1"></i>{{ 'فيديو' if lang == 'ar' else 'Video' }}
+                        </span>
+                    {% elif episode.media_type == 'youtube' %}
+                        <span class="badge bg-danger me-2">
+                            <i class="fab fa-youtube me-1"></i>YouTube
+                        </span>
+                    {% elif episode.media_type == 'facebook' %}
+                        <span class="badge bg-info me-2">
+                            <i class="fab fa-facebook me-1"></i>Facebook
+                        </span>
+                    {% endif %}
+                    
+                    <!-- Duration -->
+                    {% if episode.duration %}
+                        <small class="text-muted">
+                            <i class="fas fa-clock me-1"></i>{{ episode.duration }}
+                        </small>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Share and External Link -->
+            <div class="col-auto">
+                {% if episode.media_type in ['youtube', 'facebook'] %}
+                    <a href="{{ episode.media_url }}" target="_blank" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-external-link-alt me-1"></i>
+                        {{ 'مشاهدة في المنصة' if lang == 'ar' else 'View on Platform' }}
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .media-player-container {
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .media-player-container audio,
+    .media-player-container video {
+        border-radius: 10px;
+        background: #000;
+    }
+    
+    .ratio iframe {
+        border-radius: 10px;
+    }
+    
+    .media-info {
+        border-top: 1px solid #e9ecef;
+        padding-top: 15px;
+    }
+    
+    .badge {
+        border-radius: 15px;
+        padding: 6px 12px;
+    }
+    
+    .media-fallback {
+        min-height: 200px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+</style>

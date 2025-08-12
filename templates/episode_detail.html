@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}{{ episode.title[lang] }} - {{ super() }}{% endblock %}
+
+{% block content %}
+<section class="episode-detail py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                <!-- Episode Header -->
+                <div class="episode-header mb-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="badge bg-primary me-3">
+                            {{ categories[episode.category][lang] if episode.category in categories else episode.category }}
+                        </span>
+                        {% if episode.duration %}
+                            <span class="text-muted">
+                                <i class="fas fa-clock me-1"></i>{{ episode.duration }}
+                            </span>
+                        {% endif %}
+                    </div>
+                    <h1 class="episode-title mb-3">{{ episode.title[lang] }}</h1>
+                    <p class="episode-meta text-muted">
+                        <i class="fas fa-calendar me-2"></i>
+                        {{ episode.publish_date }}
+                    </p>
+                </div>
+                
+                <!-- Media Player -->
+                {% include 'components/media_player.html' %}
+                
+                <!-- Episode Description -->
+                <div class="episode-description mt-4">
+                    <h4>{{ 'وصف الحلقة' if lang == 'ar' else 'Episode Description' }}</h4>
+                    <div class="description-content">
+                        {{ episode.description[lang]|safe }}
+                    </div>
+                </div>
+                
+                <!-- Episode Actions -->
+                <div class="episode-actions mt-4">
+                    <div class="row">
+                        <div class="col-md-6">
+                            {% if episode.media_type in ['audio', 'video'] %}
+                                <a href="{{ episode.media_url }}" class="btn btn-outline-primary" download>
+                                    <i class="fas fa-download me-2"></i>
+                                    {{ 'تحميل الملف' if lang == 'ar' else 'Download File' }}
+                                </a>
+                            {% elif episode.media_type in ['youtube', 'facebook'] %}
+                                <a href="{{ episode.media_url }}" target="_blank" class="btn btn-outline-primary">
+                                    <i class="fas fa-external-link-alt me-2"></i>
+                                    {{ 'مشاهدة في المنصة الأصلية' if lang == 'ar' else 'View on Original Platform' }}
+                                </a>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <button class="btn btn-outline-success" onclick="shareEpisode()">
+                                <i class="fas fa-share-alt me-2"></i>
+                                {{ 'مشاركة الحلقة' if lang == 'ar' else 'Share Episode' }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="col-md-4">
+                <div class="episode-sidebar">
+                    <!-- Episode Cover -->
+                    <div class="episode-cover mb-4">
+                        <img src="{{ episode.cover_image }}" alt="{{ episode.title[lang] }}" class="img-fluid rounded">
+                    </div>
+                    
+                    <!-- Episode Info -->
+                    <div class="episode-info card">
+                        <div class="card-header">
+                            <h5>{{ 'معلومات الحلقة' if lang == 'ar' else 'Episode Info' }}</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-item">
+                                <strong>{{ 'النوع:' if lang == 'ar' else 'Type:' }}</strong>
+                                {% if episode.media_type == 'audio' %}
+                                    <span class="badge bg-primary">{{ 'صوتي' if lang == 'ar' else 'Audio' }}</span>
+                                {% elif episode.media_type == 'video' %}
+                                    <span class="badge bg-success">{{ 'فيديو' if lang == 'ar' else 'Video' }}</span>
+                                {% elif episode.media_type == 'youtube' %}
+                                    <span class="badge bg-danger">YouTube</span>
+                                {% elif episode.media_type == 'facebook' %}
+                                    <span class="badge bg-info">Facebook</span>
+                                {% endif %}
+                            </div>
+                            {% if episode.duration %}
+                                <div class="info-item">
+                                    <strong>{{ 'المدة:' if lang == 'ar' else 'Duration:' }}</strong>
+                                    {{ episode.duration }}
+                                </div>
+                            {% endif %}
+                            <div class="info-item">
+                                <strong>{{ 'الفئة:' if lang == 'ar' else 'Category:' }}</strong>
+                                {{ categories[episode.category][lang] if episode.category in categories else episode.category }}
+                            </div>
+                            <div class="info-item">
+                                <strong>{{ 'تاريخ النشر:' if lang == 'ar' else 'Published:' }}</strong>
+                                {{ episode.publish_date }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function shareEpisode() {
+    if (navigator.share) {
+        navigator.share({
+            title: '{{ episode.title[lang] }}',
+            text: '{{ episode.description[lang][:100] }}...',
+            url: window.location.href
+        });
+    } else {
+        // Fallback - copy to clipboard
+        navigator.clipboard.writeText(window.location.href).then(function() {
+            alert('{{ "تم نسخ رابط الحلقة" if lang == "ar" else "Episode link copied to clipboard" }}');
+        });
+    }
+}
+</script>
+{% endblock %}

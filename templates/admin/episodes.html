@@ -43,7 +43,18 @@
                                 <span class="badge bg-primary">{{ episode.category }}</span>
                             </td>
                             <td>
-                                {{ episode.duration or 'N/A' }}
+                                <div class="d-flex align-items-center">
+                                    {% if episode.media_type == 'audio' %}
+                                        <i class="fas fa-music text-primary me-1"></i>
+                                    {% elif episode.media_type == 'video' %}
+                                        <i class="fas fa-video text-success me-1"></i>
+                                    {% elif episode.media_type == 'youtube' %}
+                                        <i class="fab fa-youtube text-danger me-1"></i>
+                                    {% elif episode.media_type == 'facebook' %}
+                                        <i class="fab fa-facebook text-info me-1"></i>
+                                    {% endif %}
+                                    {{ episode.duration or 'N/A' }}
+                                </div>
                             </td>
                             <td>
                                 {% if episode.is_published %}

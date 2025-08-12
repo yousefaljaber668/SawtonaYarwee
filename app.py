@@ -251,7 +251,8 @@ def admin_new_episode():
             description_ar=request.form.get('description_ar'),
             description_en=request.form.get('description_en'),
             category=request.form.get('category'),
-            audio_url=request.form.get('audio_url'),
+            media_url=request.form.get('media_url'),
+            media_type=request.form.get('media_type', 'audio'),
             duration=request.form.get('duration'),
             cover_image=cover_image_path,
             is_published=request.form.get('is_published') == 'on'
@@ -296,7 +297,8 @@ def admin_edit_episode(episode_id):
         episode.description_ar = request.form.get('description_ar')
         episode.description_en = request.form.get('description_en')
         episode.category = request.form.get('category')
-        episode.audio_url = request.form.get('audio_url')
+        episode.media_url = request.form.get('media_url')
+        episode.media_type = request.form.get('media_type', 'audio')
         episode.duration = request.form.get('duration')
         episode.is_published = request.form.get('is_published') == 'on'
         episode.updated_at = datetime.utcnow()

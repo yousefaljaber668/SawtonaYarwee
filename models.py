@@ -31,7 +31,7 @@ class Admin(UserMixin, db.Model):
         return f'<Admin {self.username}>'
 
 class Episode(db.Model):
-    """Podcast episode model"""
+    """Podcast episode model supporting audio, video, and external content"""
     __tablename__ = 'episodes'
     
     id = db.Column(db.Integer, primary_key=True)
@@ -40,7 +40,8 @@ class Episode(db.Model):
     description_ar = db.Column(db.Text, nullable=False)
     description_en = db.Column(db.Text, nullable=False)
     category = db.Column(db.String(100), nullable=False)
-    audio_url = db.Column(db.String(500), nullable=False)
+    media_url = db.Column(db.String(500), nullable=False)  # URL to audio/video/external content
+    media_type = db.Column(db.String(20), default='audio')  # 'audio', 'video', 'youtube', 'facebook'
     cover_image = db.Column(db.String(500))  # Path to uploaded cover image
     duration = db.Column(db.String(10))  # Format: "MM:SS"
     publish_date = db.Column(db.DateTime, default=datetime.utcnow)
@@ -61,12 +62,33 @@ class Episode(db.Model):
                 'en': self.description_en
             },
             'category': self.category,
-            'audio_url': self.audio_url,
+            'media_url': self.media_url,
+            'media_type': self.media_type,
+            'embed_url': self.get_embed_url(),
             'cover_image': self.cover_image or '/static/images/default-episode-cover.svg',
             'duration': self.duration,
             'publish_date': self.publish_date.strftime('%Y-%m-%d') if self.publish_date else None,
             'is_published': self.is_published
         }
+    
+    def get_embed_url(self):
+        """Convert external URLs to embeddable format"""
+        if self.media_type == 'youtube':
+            # Convert YouTube watch URL to embed URL
+            if 'youtube.com/watch?v=' in self.media_url:
+                video_id = self.media_url.split('watch?v=')[1].split('&')[0]
+                return f'https://www.youtube.com/embed/{video_id}'
+            elif 'youtu.be/' in self.media_url:
+                video_id = self.media_url.split('youtu.be/')[1].split('?')[0]
+                return f'https://www.youtube.com/embed/{video_id}'
+        elif self.media_type == 'facebook':
+            # Convert Facebook video URL to embed URL
+            if 'facebook.com' in self.media_url:
+                import urllib.parse
+                encoded_url = urllib.parse.quote(self.media_url, safe='')
+                return f'https://www.facebook.com/plugins/video.php?href={encoded_url}&show_text=0&width=560'
+        
+        return self.media_url
     
     def __repr__(self):
         return f'<Episode {self.title_en}>'
