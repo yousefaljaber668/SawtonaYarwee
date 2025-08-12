@@ -45,16 +45,37 @@ def allowed_file(filename):
 with app.app_context():
     db.create_all()
     
-    # Create default admin if none exists
+    # Create default admin users if none exist
     if not Admin.query.first():
+        # Development admin user
         default_admin = Admin(
             username='admin',
             email='admin@sawtona-yarwee.com'
         )
-        default_admin.set_password('admin123')  # Change this in production
+        default_admin.set_password('admin123')
         db.session.add(default_admin)
+        
+        # Production admin user with secure credentials
+        production_admin = Admin(
+            username='sawtona_admin',
+            email='admin@muawiyah-school.edu.jo'
+        )
+        production_admin.set_password('SawtonaYarwee2025!@#')
+        db.session.add(production_admin)
+        
+        # Additional user account
+        user_account = Admin(
+            username='user',
+            email='user@sawtona-yarwee.com'
+        )
+        user_account.set_password('user123')
+        db.session.add(user_account)
+        
         db.session.commit()
-        logging.info("Created default admin user - username: admin, password: admin123")
+        logging.info("Created admin users:")
+        logging.info("Development: admin / admin123")
+        logging.info("Production: sawtona_admin / SawtonaYarwee2025!@#")
+        logging.info("User: user / user123")
     
     # Create initial categories if none exist
     if not Category.query.first():
