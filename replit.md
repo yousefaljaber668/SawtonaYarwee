@@ -8,13 +8,25 @@ Sawtona Yarwee is a bilingual (Arabic/English) web platform for Muawiyah bin Abi
 
 Preferred communication style: Simple, everyday language.
 
-## Recent Changes (January 2025)
+## Recent Changes (August 2025)
 
+### Admin Panel Implementation
+- Implemented complete admin panel for podcast episode management
+- Added PostgreSQL database with proper models (Admin, Episode, Category)
+- Created admin authentication system with Flask-Login
+- Built comprehensive episode management (add, edit, delete, publish)
+- Added cover image upload functionality with file validation
+- Implemented category management system
+- Created bilingual admin interface with Jordan flag color theme
+- Set up default admin user (admin/admin123) and initial categories
+
+### Previous Changes (January 2025)
 - Fixed logo positioning: School logo on right, Sawtona Yarwee logo on left as specified in requirements
 - Added proper logo assets from attached files to static/images directory
 - Removed Parents Corner section from contact page as requested
 - Created default SVG episode cover with project branding
 - Corrected header layout for both Arabic RTL and English LTR directions
+- Enhanced navbar styling with proper RTL alignment for Arabic
 
 ## System Architecture
 
@@ -32,17 +44,26 @@ Preferred communication style: Simple, everyday language.
 - **File Structure**: Modular template inheritance with base template and specialized pages
 
 ### Data Storage Solutions
-- **Content Management**: JSON files stored in `/data` directory
-  - `content.json`: Site content and navigation text in both languages
-  - `episodes.json`: Podcast episodes with metadata, categories, and multilingual content
-  - `team.json`: Team member information and roles
-- **Static Assets**: Traditional file system storage for CSS, JavaScript, and images
-- **No Database**: Simple file-based approach suitable for relatively static content
+- **Database**: PostgreSQL with SQLAlchemy ORM for episode and category management
+  - `Admin` table: Admin user authentication and management
+  - `Episode` table: Podcast episodes with bilingual content, metadata, and publishing status
+  - `Category` table: Episode categories with bilingual names and descriptions
+- **Content Management**: Hybrid approach combining database and JSON files
+  - `content.json`: Static site content and navigation text in both languages
+  - `team.json`: Team member information and roles (static)
+  - Database: Dynamic episode and category management
+- **File Storage**: 
+  - Static assets in traditional file system (`/static/css`, `/static/images`)
+  - Uploaded cover images in `/static/uploads` with timestamped filenames
+  - Maximum upload size: 16MB for cover images
 
 ### Authentication and Authorization
-- **Current State**: No authentication system implemented
-- **Session Management**: Basic Flask sessions for language preferences only
-- **Access Control**: No user management or content restrictions
+- **Admin System**: Flask-Login based authentication for podcast management
+  - Default admin account: username `admin`, password `admin123`
+  - Session-based authentication with login requirements for admin routes
+  - Protected admin panel at `/admin/*` routes
+- **Public Access**: No authentication required for public podcast viewing
+- **Session Management**: Flask sessions for both language preferences and admin authentication
 
 ## External Dependencies
 

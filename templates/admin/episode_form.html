@@ -1,0 +1,190 @@
+{% extends "admin/base.html" %}
+
+{% block page_title %}{{ 'Edit Episode' if episode else 'New Episode' }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>
+        <i class="fas fa-{{ 'edit' if episode else 'plus' }} me-2"></i>
+        {{ 'Edit Episode' if episode else 'New Episode' }}
+    </h4>
+    <a href="{{ url_for('admin_episodes') }}" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Back to Episodes
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Episode Information</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    <!-- Titles -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="title_en" class="form-label">Title (English) *</label>
+                            <input type="text" class="form-control" id="title_en" name="title_en" 
+                                   value="{{ episode.title_en if episode else '' }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="title_ar" class="form-label">Title (Arabic) *</label>
+                            <input type="text" class="form-control" id="title_ar" name="title_ar" 
+                                   value="{{ episode.title_ar if episode else '' }}" required dir="rtl">
+                        </div>
+                    </div>
+                    
+                    <!-- Descriptions -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="description_en" class="form-label">Description (English) *</label>
+                            <textarea class="form-control" id="description_en" name="description_en" 
+                                      rows="4" required>{{ episode.description_en if episode else '' }}</textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="description_ar" class="form-label">Description (Arabic) *</label>
+                            <textarea class="form-control" id="description_ar" name="description_ar" 
+                                      rows="4" required dir="rtl">{{ episode.description_ar if episode else '' }}</textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Category and Duration -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="category" class="form-label">Category *</label>
+                            <select class="form-control" id="category" name="category" required>
+                                <option value="">Select Category</option>
+                                {% for category in categories %}
+                                <option value="{{ category.slug }}" 
+                                        {{ 'selected' if episode and episode.category == category.slug }}>
+                                    {{ category.name_en }} / {{ category.name_ar }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                            {% if not categories %}
+                                <small class="text-muted">No categories available. <a href="{{ url_for('admin_new_category') }}">Create one first</a>.</small>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="duration" class="form-label">Duration (MM:SS)</label>
+                            <input type="text" class="form-control" id="duration" name="duration" 
+                                   placeholder="e.g., 15:30" value="{{ episode.duration if episode else '' }}">
+                        </div>
+                    </div>
+                    
+                    <!-- Audio URL -->
+                    <div class="mb-3">
+                        <label for="audio_url" class="form-label">Audio URL *</label>
+                        <input type="url" class="form-control" id="audio_url" name="audio_url" 
+                               value="{{ episode.audio_url if episode else '' }}" 
+                               placeholder="https://example.com/audio.mp3" required>
+                        <small class="text-muted">Direct link to the podcast audio file (MP3, WAV, etc.)</small>
+                    </div>
+                    
+                    <!-- Cover Image -->
+                    <div class="mb-3">
+                        <label for="cover_image" class="form-label">Cover Image</label>
+                        {% if episode and episode.cover_image %}
+                            <div class="mb-2">
+                                <img src="{{ episode.cover_image }}" alt="Current cover" 
+                                     class="img-thumbnail" style="max-width: 150px; max-height: 150px;">
+                                <small class="d-block text-muted">Current cover image</small>
+                            </div>
+                        {% endif %}
+                        <input type="file" class="form-control" id="cover_image" name="cover_image" 
+                               accept="image/*">
+                        <small class="text-muted">Upload a new cover image (JPG, PNG, SVG). Max size: 16MB</small>
+                    </div>
+                    
+                    <!-- Publishing Options -->
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="is_published" name="is_published"
+                                   {{ 'checked' if episode and episode.is_published else '' }}>
+                            <label class="form-check-label" for="is_published">
+                                Publish immediately
+                            </label>
+                        </div>
+                        <small class="text-muted">If unchecked, episode will be saved as draft</small>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>
+                            {{ 'Update Episode' if episode else 'Create Episode' }}
+                        </button>
+                        <a href="{{ url_for('admin_episodes') }}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Publishing Tips</h5>
+            </div>
+            <div class="card-body">
+                <h6><i class="fas fa-lightbulb text-warning me-2"></i>Best Practices</h6>
+                <ul class="small text-muted">
+                    <li>Use descriptive titles in both languages</li>
+                    <li>Write engaging descriptions to attract listeners</li>
+                    <li>Upload high-quality cover images (1400x1400px recommended)</li>
+                    <li>Ensure audio files are in MP3 format for best compatibility</li>
+                    <li>Test audio URLs before publishing</li>
+                    <li>Choose appropriate categories for better organization</li>
+                </ul>
+                
+                <h6 class="mt-3"><i class="fas fa-file-audio text-info me-2"></i>Audio Requirements</h6>
+                <ul class="small text-muted">
+                    <li>Supported formats: MP3, WAV, OGG</li>
+                    <li>Recommended: MP3, 128kbps or higher</li>
+                    <li>Host audio files on reliable platforms</li>
+                    <li>Ensure HTTPS URLs for secure playback</li>
+                </ul>
+            </div>
+        </div>
+        
+        {% if episode %}
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5 class="mb-0">Episode Statistics</h5>
+            </div>
+            <div class="card-body">
+                <small class="text-muted">
+                    <strong>Created:</strong> {{ episode.created_at.strftime('%Y-%m-%d %H:%M') }}<br>
+                    <strong>Last Updated:</strong> {{ episode.updated_at.strftime('%Y-%m-%d %H:%M') }}<br>
+                    <strong>Status:</strong> 
+                    <span class="badge bg-{{ 'success' if episode.is_published else 'warning' }}">
+                        {{ 'Published' if episode.is_published else 'Draft' }}
+                    </span>
+                </small>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Duration input formatting
+document.getElementById('duration').addEventListener('input', function(e) {
+    let value = e.target.value.replace(/[^\d:]/g, '');
+    if (value.length === 2 && !value.includes(':')) {
+        value = value + ':';
+    }
+    e.target.value = value;
+});
+
+// Audio URL validation
+document.getElementById('audio_url').addEventListener('blur', function(e) {
+    const url = e.target.value;
+    if (url && !url.match(/\.(mp3|wav|ogg)(\?.*)?$/i)) {
+        alert('Please make sure the audio URL points to a valid audio file (MP3, WAV, or OGG)');
+    }
+});
+</script>
+{% endblock %}

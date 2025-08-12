@@ -1,0 +1,111 @@
+{% extends "admin/base.html" %}
+
+{% block page_title %}Manage Categories{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4><i class="fas fa-tags me-2"></i>Categories Management</h4>
+    <a href="{{ url_for('admin_new_category') }}" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i>New Category
+    </a>
+</div>
+
+{% if categories %}
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Category Name</th>
+                            <th>Slug</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for category in categories %}
+                        <tr>
+                            <td>
+                                <div>
+                                    <strong>{{ category.name_en }}</strong><br>
+                                    <small class="text-muted">{{ category.name_ar }}</small>
+                                </div>
+                            </td>
+                            <td>
+                                <code>{{ category.slug }}</code>
+                            </td>
+                            <td>
+                                <div>
+                                    {% if category.description_en %}
+                                        <small>{{ category.description_en[:50] }}{{ '...' if category.description_en|length > 50 else '' }}</small><br>
+                                    {% endif %}
+                                    {% if category.description_ar %}
+                                        <small class="text-muted">{{ category.description_ar[:50] }}{{ '...' if category.description_ar|length > 50 else '' }}</small>
+                                    {% endif %}
+                                </div>
+                            </td>
+                            <td>
+                                {% if category.is_active %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Inactive</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {{ category.created_at.strftime('%Y-%m-%d') }}
+                            </td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <button type="button" class="btn btn-outline-primary" 
+                                            onclick="editCategory({{ category.id }})" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-outline-danger" 
+                                            onclick="deleteCategory({{ category.id }}, '{{ category.name_en }}')" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="card">
+        <div class="card-body text-center py-5">
+            <i class="fas fa-tags fa-4x text-muted mb-4"></i>
+            <h4 class="text-muted">No categories found</h4>
+            <p class="text-muted">Categories help organize your podcast episodes. Create your first category to get started.</p>
+            <a href="{{ url_for('admin_new_category') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus me-2"></i>Create Your First Category
+            </a>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+function editCategory(categoryId) {
+    // For now, just redirect to a simple edit form
+    window.location.href = '/admin/categories/' + categoryId + '/edit';
+}
+
+function deleteCategory(categoryId, categoryName) {
+    if (confirm('Are you sure you want to delete the category "' + categoryName + '"?')) {
+        // Create and submit a form for deletion
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/admin/categories/' + categoryId + '/delete';
+        document.body.appendChild(form);
+        form.submit();
+    }
+}
+</script>
+{% endblock %}

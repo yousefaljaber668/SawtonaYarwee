@@ -1,0 +1,121 @@
+{% extends "admin/base.html" %}
+
+{% block page_title %}Manage Episodes{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4><i class="fas fa-podcast me-2"></i>Episodes Management</h4>
+    <a href="{{ url_for('admin_new_episode') }}" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i>New Episode
+    </a>
+</div>
+
+{% if episodes %}
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Cover</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Duration</th>
+                            <th>Status</th>
+                            <th>Published</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for episode in episodes %}
+                        <tr>
+                            <td>
+                                <img src="{{ episode.cover_image or '/static/images/default-episode-cover.svg' }}" 
+                                     alt="Cover" class="rounded" style="width: 50px; height: 50px; object-fit: cover;">
+                            </td>
+                            <td>
+                                <div>
+                                    <strong>{{ episode.title_en }}</strong><br>
+                                    <small class="text-muted">{{ episode.title_ar }}</small>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-primary">{{ episode.category }}</span>
+                            </td>
+                            <td>
+                                {{ episode.duration or 'N/A' }}
+                            </td>
+                            <td>
+                                {% if episode.is_published %}
+                                    <span class="badge bg-success">Published</span>
+                                {% else %}
+                                    <span class="badge bg-warning">Draft</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {{ episode.publish_date.strftime('%Y-%m-%d') if episode.publish_date else 'Not set' }}
+                            </td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="{{ url_for('admin_edit_episode', episode_id=episode.id) }}" 
+                                       class="btn btn-outline-primary" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <button type="button" class="btn btn-outline-danger" 
+                                            onclick="deleteEpisode({{ episode.id }}, '{{ episode.title_en }}')" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="card">
+        <div class="card-body text-center py-5">
+            <i class="fas fa-podcast fa-4x text-muted mb-4"></i>
+            <h4 class="text-muted">No episodes found</h4>
+            <p class="text-muted">Start building your podcast library by creating your first episode.</p>
+            <a href="{{ url_for('admin_new_episode') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus me-2"></i>Create Your First Episode
+            </a>
+        </div>
+    </div>
+{% endif %}
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">Confirm Deletion</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete the episode "<strong id="episodeTitle"></strong>"?</p>
+                <p class="text-danger"><small>This action cannot be undone.</small></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-danger">Delete Episode</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function deleteEpisode(episodeId, episodeTitle) {
+    document.getElementById('episodeTitle').textContent = episodeTitle;
+    document.getElementById('deleteForm').action = '/admin/episodes/' + episodeId + '/delete';
+    new bootstrap.Modal(document.getElementById('deleteModal')).show();
+}
+</script>
+{% endblock %}
