@@ -10,6 +10,12 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes (August 2025)
 
+### Documentation and User Support
+- Created comprehensive documentation in Arabic and English
+- Added admin guides covering complete platform management
+- Created user guides for navigating and using the platform
+- Documentation excludes sensitive credentials for security
+
 ### Security and UI Improvements
 - Enhanced admin security by removing help text hints from login page
 - Made both logos (podcast and school) clickable, linking to home page
