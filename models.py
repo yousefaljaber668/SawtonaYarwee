@@ -86,7 +86,7 @@ class Episode(db.Model):
             if 'facebook.com' in self.media_url:
                 import urllib.parse
                 encoded_url = urllib.parse.quote(self.media_url, safe='')
-                return f'https://www.facebook.com/plugins/video.php?href={encoded_url}&show_text=0&width=560'
+                return f'https://www.facebook.com/plugins/video.php?href={encoded_url}&show_text=false&width=560&height=315&appId'
         
         return self.media_url
     

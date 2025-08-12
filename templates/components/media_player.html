@@ -37,12 +37,14 @@
     {% elif episode.media_type == 'facebook' %}
         <!-- Facebook Video Embed -->
         <div class="facebook-player">
-            <div class="ratio ratio-16x9">
+            <div class="ratio" style="--bs-aspect-ratio: 56.25%; min-height: 315px;">
                 <iframe src="{{ episode.embed_url }}" 
                         title="{{ episode.title[lang] }}"
                         frameborder="0" 
+                        scrolling="no"
                         allowfullscreen="true" 
-                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                        style="border:none;overflow:hidden">
                 </iframe>
             </div>
         </div>
@@ -124,6 +126,15 @@
     
     .ratio iframe {
         border-radius: 10px;
+    }
+    
+    .facebook-player iframe {
+        min-height: 315px;
+        border-radius: 10px !important;
+    }
+    
+    .facebook-player .ratio {
+        min-height: 315px;
     }
     
     .media-info {
