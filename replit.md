@@ -10,6 +10,12 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes (August 2025)
 
+### Security and UI Improvements
+- Enhanced admin security by removing help text hints from login page
+- Made both logos (podcast and school) clickable, linking to home page
+- Strengthened production admin password with complex character requirements
+- Updated authentication system with secure production credentials for deployment
+
 ### Admin Panel Implementation
 - Implemented complete admin panel for podcast episode management
 - Added PostgreSQL database with proper models (Admin, Episode, Category)
@@ -67,9 +73,12 @@ Preferred communication style: Simple, everyday language.
 
 ### Authentication and Authorization
 - **Admin System**: Flask-Login based authentication for podcast management
-  - Default admin account: username `admin`, password `admin123`
+  - Production admin account: username `sawtona_admin`, secure password for deployment
+  - Development admin account: username `admin`, password `admin123`
+  - Additional user account: username `user`, password `user123`
   - Session-based authentication with login requirements for admin routes
   - Protected admin panel at `/admin/*` routes
+  - Removed security hints from login page to prevent unauthorized access
 - **Public Access**: No authentication required for public podcast viewing
 - **Session Management**: Flask sessions for both language preferences and admin authentication
 

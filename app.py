@@ -60,7 +60,7 @@ with app.app_context():
             username='sawtona_admin',
             email='admin@muawiyah-school.edu.jo'
         )
-        production_admin.set_password('SawtonaYarwee2025!@#')
+        production_admin.set_password('Muw@yiy4hSch00l2025!#$%^&')
         db.session.add(production_admin)
         
         # Additional user account
@@ -74,7 +74,7 @@ with app.app_context():
         db.session.commit()
         logging.info("Created admin users:")
         logging.info("Development: admin / admin123")
-        logging.info("Production: sawtona_admin / SawtonaYarwee2025!@#")
+        logging.info("Production: sawtona_admin / [SECURE_PASSWORD]")
         logging.info("User: user / user123")
     
     # Create initial categories if none exist

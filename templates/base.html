@@ -21,7 +21,9 @@
             <div class="row align-items-center pt-0 pb-3">
                 <!-- Podcast Logo (Left in LTR, Right in RTL) -->
                 <div class="col-md-3 text-start">
-                    <img src="{{ url_for('static', filename='images/podcast-logo-white.png') }}" alt="Sawtona Yarwee Logo" class="logo podcast-logo">
+                    <a href="{{ url_for('index') }}">
+                        <img src="{{ url_for('static', filename='images/podcast-logo-white.png') }}" alt="Sawtona Yarwee Logo" class="logo podcast-logo">
+                    </a>
                 </div>
                 
                 <!-- Main Title (Center) -->
@@ -32,7 +34,9 @@
                 
                 <!-- School Logo (Right in LTR, Left in RTL) -->
                 <div class="col-md-3 text-end">
-                    <img src="{{ url_for('static', filename='images/school-logo.png') }}" alt="School Logo" class="logo school-logo">
+                    <a href="{{ url_for('index') }}">
+                        <img src="{{ url_for('static', filename='images/school-logo.png') }}" alt="School Logo" class="logo school-logo">
+                    </a>
                 </div>
             </div>
         </div>
