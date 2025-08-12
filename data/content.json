@@ -93,8 +93,32 @@
   },
   "episodes": {
     "title": {
-      "ar": "الأنشطة والفعاليات",
+      "ar": "الأنشطة والفعاليات", 
       "en": "Activities and Events"
+    },
+    "watch_now": {
+      "ar": "شاهد الآن",
+      "en": "Watch Now"
+    },
+    "listen_now": {
+      "ar": "استمع الآن", 
+      "en": "Listen Now"
+    },
+    "download": {
+      "ar": "تحميل",
+      "en": "Download"
+    },
+    "no_episodes": {
+      "ar": "لا توجد حلقات متاحة حالياً",
+      "en": "No episodes available currently"
+    },
+    "check_later": {
+      "ar": "يرجى المراجعة لاحقاً للاطلاع على الحلقات الجديدة",
+      "en": "Please check back later for new episodes"
+    },
+    "select_episode": {
+      "ar": "اختر حلقة للاستماع",
+      "en": "Select an episode to play"
     }
   },
   "contact": {

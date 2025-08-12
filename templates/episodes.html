@@ -77,20 +77,20 @@
                         <div class="episode-actions">
                             {% if episode.media_type in ['youtube', 'facebook'] %}
                                 <a href="/episode/{{ episode.id }}" class="btn btn-dark btn-sm">
-                                    <i class="fas fa-play"></i> {{ 'شاهد الآن' if lang == 'ar' else 'Watch Now' }}
+                                    <i class="fas fa-play"></i> {{ content.episodes.watch_now[lang] if content.episodes and content.episodes.watch_now else ('شاهد الآن' if lang == 'ar' else 'Watch Now') }}
                                 </a>
                             {% else %}
                                 <button class="btn btn-dark btn-sm" onclick="playEpisode('{{ episode.media_url }}', '{{ episode.title[lang] or episode.title.ar }}', '{{ episode.media_type }}')">
                                     {% if episode.media_type == 'video' %}
-                                        <i class="fas fa-play"></i> {{ 'شاهد الآن' if lang == 'ar' else 'Watch Now' }}
+                                        <i class="fas fa-play"></i> {{ content.episodes.watch_now[lang] if content.episodes and content.episodes.watch_now else ('شاهد الآن' if lang == 'ar' else 'Watch Now') }}
                                     {% else %}
-                                        <i class="fas fa-play"></i> {{ 'استمع الآن' if lang == 'ar' else 'Listen Now' }}
+                                        <i class="fas fa-play"></i> {{ content.episodes.listen_now[lang] if content.episodes and content.episodes.listen_now else ('استمع الآن' if lang == 'ar' else 'Listen Now') }}
                                     {% endif %}
                                 </button>
                             {% endif %}
                             {% if episode.media_type in ['audio', 'video'] %}
                                 <a href="{{ episode.media_url }}" class="btn btn-outline-dark btn-sm" download>
-                                    <i class="fas fa-download"></i> {{ 'تحميل' if lang == 'ar' else 'Download' }}
+                                    <i class="fas fa-download"></i> {{ content.episodes.download[lang] if content.episodes and content.episodes.download else ('تحميل' if lang == 'ar' else 'Download') }}
                                 </a>
                             {% endif %}
                         </div>
@@ -102,8 +102,8 @@
         {% else %}
         <div class="text-center py-5">
             <i class="fas fa-podcast fa-3x text-muted mb-3"></i>
-            <h4>{{ 'لا توجد حلقات متاحة حالياً' if lang == 'ar' else 'No episodes available currently' }}</h4>
-            <p class="text-muted">{{ 'يرجى المراجعة لاحقاً للاطلاع على الحلقات الجديدة' if lang == 'ar' else 'Please check back later for new episodes' }}</p>
+            <h4>{{ content.episodes.no_episodes[lang] if content.episodes and content.episodes.no_episodes else ('لا توجد حلقات متاحة حالياً' if lang == 'ar' else 'No episodes available currently') }}</h4>
+            <p class="text-muted">{{ content.episodes.check_later[lang] if content.episodes and content.episodes.check_later else ('يرجى المراجعة لاحقاً للاطلاع على الحلقات الجديدة' if lang == 'ar' else 'Please check back later for new episodes') }}</p>
         </div>
         {% endif %}
     </div>
@@ -114,7 +114,7 @@
     <div class="container">
         <div class="player-content">
             <div class="player-info">
-                <span id="playerTitle">{{ 'اختر حلقة للاستماع' if lang == 'ar' else 'Select an episode to play' }}</span>
+                <span id="playerTitle">{{ content.episodes.select_episode[lang] if content.episodes and content.episodes.select_episode else ('اختر حلقة للاستماع' if lang == 'ar' else 'Select an episode to play') }}</span>
             </div>
             <div class="player-controls">
                 <button id="playPauseBtn" onclick="togglePlayPause()">
