@@ -78,10 +78,28 @@
                     </li>
                 </ul>
                 
-                <!-- Language Toggle -->
-                <div class="language-toggle">
-                    <a href="{{ url_for('set_language', language='ar') }}" class="btn btn-sm {{ 'btn-dark' if lang == 'ar' else 'btn-outline-dark' }}">العربية</a>
-                    <a href="{{ url_for('set_language', language='en') }}" class="btn btn-sm {{ 'btn-dark' if lang == 'en' else 'btn-outline-dark' }}">English</a>
+                <!-- Language Toggle Dropdown -->
+                <div class="language-toggle ms-auto">
+                    <div class="dropdown">
+                        <button class="btn btn-outline-dark btn-sm dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-globe"></i>
+                            <span class="ms-1">{{ 'العربية' if lang == 'ar' else 'English' }}</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown">
+                            <li>
+                                <a class="dropdown-item {{ 'active' if lang == 'ar' else '' }}" href="{{ url_for('set_language', language='ar') }}">
+                                    <i class="fas fa-check me-2 {{ 'invisible' if lang != 'ar' else '' }}"></i>
+                                    العربية
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item {{ 'active' if lang == 'en' else '' }}" href="{{ url_for('set_language', language='en') }}">
+                                    <i class="fas fa-check me-2 {{ 'invisible' if lang != 'en' else '' }}"></i>
+                                    English
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>

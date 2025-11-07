@@ -123,13 +123,40 @@ body {
 
 .language-toggle {
     display: flex;
-    gap: 0.5rem;
+    align-items: center;
 }
 
 .language-toggle .btn {
     border-radius: 20px;
-    padding: 0.25rem 1rem;
+    padding: 0.4rem 1rem;
     font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+.language-toggle .dropdown-menu {
+    min-width: 150px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.language-toggle .dropdown-item {
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.language-toggle .dropdown-item:hover {
+    background-color: var(--jordan-green);
+    color: white;
+}
+
+.language-toggle .dropdown-item.active {
+    background-color: var(--jordan-red);
+    color: white;
+}
+
+.language-toggle .dropdown-item .fa-check {
+    color: inherit;
+    width: 1rem;
 }
 
 .navbar-toggler {
@@ -146,6 +173,12 @@ body {
 
 [dir="rtl"] .navbar-nav {
     text-align: right;
+}
+
+/* Language dropdown alignment - always on the right for LTR, left for RTL */
+[dir="ltr"] .language-toggle {
+    margin-left: auto;
+    margin-right: 0;
 }
 
 [dir="rtl"] .language-toggle {
