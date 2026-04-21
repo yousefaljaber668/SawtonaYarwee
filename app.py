@@ -16,7 +16,7 @@ app.secret_key = os.environ.get("SESSION_SECRET", "fallback_secret_key_for_devel
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
 
 # Database configuration
-app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL")
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL", "sqlite:///sawtonayarwee.db")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
     'pool_pre_ping': True,
@@ -137,10 +137,10 @@ def index():
     lang = session.get('language', 'ar')
     content = load_json_data('content.json')
     
-    # Get featured episodes from database (latest 3 published)
+    # Get featured episodes from database (latest 4 published)
     featured_episodes = Episode.query.filter_by(is_published=True)\
                                    .order_by(Episode.publish_date.desc())\
-                                   .limit(3).all()
+                                   .limit(4).all()
     
     # Convert to dict format for template compatibility
     featured_episodes = [ep.to_dict() for ep in featured_episodes]

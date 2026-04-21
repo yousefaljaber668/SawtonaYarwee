@@ -46,18 +46,7 @@
                                     <i class="fas fa-download me-2"></i>
                                     {{ 'تحميل الملف' if lang == 'ar' else 'Download File' }}
                                 </a>
-                            {% elif episode.media_type in ['youtube', 'facebook'] %}
-                                <a href="{{ episode.media_url }}" target="_blank" class="btn btn-outline-primary">
-                                    <i class="fas fa-external-link-alt me-2"></i>
-                                    {{ 'مشاهدة في المنصة الأصلية' if lang == 'ar' else 'View on Original Platform' }}
-                                </a>
                             {% endif %}
-                        </div>
-                        <div class="col-md-6">
-                            <button class="btn btn-outline-success" onclick="shareEpisode()">
-                                <i class="fas fa-share-alt me-2"></i>
-                                {{ 'مشاركة الحلقة' if lang == 'ar' else 'Share Episode' }}
-                            </button>
                         </div>
                     </div>
                 </div>
@@ -114,19 +103,5 @@
 
 {% block scripts %}
 <script>
-function shareEpisode() {
-    if (navigator.share) {
-        navigator.share({
-            title: '{{ episode.title[lang] }}',
-            text: '{{ episode.description[lang][:100] }}...',
-            url: window.location.href
-        });
-    } else {
-        // Fallback - copy to clipboard
-        navigator.clipboard.writeText(window.location.href).then(function() {
-            alert('{{ "تم نسخ رابط الحلقة" if lang == "ar" else "Episode link copied to clipboard" }}');
-        });
-    }
-}
 </script>
 {% endblock %}

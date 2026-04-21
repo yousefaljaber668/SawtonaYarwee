@@ -35,20 +35,31 @@
         </div>
         
     {% elif episode.media_type == 'facebook' %}
-        <!-- Facebook Video Embed -->
+        <!-- Facebook Video - open directly on Facebook -->
         <div class="facebook-player">
-            <div class="ratio" style="--bs-aspect-ratio: 56.25%; min-height: 315px;">
-                <iframe src="{{ episode.embed_url }}" 
-                        title="{{ episode.title[lang] }}"
-                        frameborder="0" 
-                        scrolling="no"
-                        allowfullscreen="true" 
-                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                        style="border:none;overflow:hidden">
-                </iframe>
-            </div>
+            <a href="{{ episode.media_url }}" target="_blank" style="display:block;position:relative;border-radius:10px;overflow:hidden;text-decoration:none;">
+                <img src="{{ episode.cover_image or url_for('static', filename='images/default-episode.svg') }}"
+                     alt="{{ episode.title[lang] }}"
+                     style="width:100%;height:360px;object-fit:cover;display:block;border-radius:10px;">
+                <div style="position:absolute;inset:0;background:rgba(0,0,0,0.35);border-radius:10px;"></div>
+                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(24,119,242,0.95);border-radius:50%;width:80px;height:80px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,0.4);">
+                    <i class="fas fa-play" style="color:white;font-size:1.8rem;margin-right:-4px;"></i>
+                </div>
+                <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,0.8));padding:20px;border-radius:0 0 10px 10px;">
+                    <span style="color:white;font-size:1rem;font-weight:600;">
+                        <i class="fab fa-facebook me-2"></i>
+                        {{ 'شاهد على فيسبوك' if lang == 'ar' else 'Watch on Facebook' }}
+                    </span>
+                </div>
+            </a>
         </div>
         
+    {% elif episode.media_type == 'image' %}
+        <!-- Image Display -->
+        <div class="image-player text-center">
+            <img src="{{ episode.media_url }}" alt="{{ episode.title[lang] }}" class="img-fluid rounded" style="max-height: 500px; width: 100%; object-fit: contain;">
+        </div>
+
     {% else %}
         <!-- Fallback for unknown media types -->
         <div class="media-fallback p-4 bg-light rounded text-center">
@@ -86,6 +97,10 @@
                         <span class="badge bg-info me-2">
                             <i class="fab fa-facebook me-1"></i>Facebook
                         </span>
+                    {% elif episode.media_type == 'image' %}
+                        <span class="badge bg-secondary me-2">
+                            <i class="fas fa-image me-1"></i>{{ 'صورة' if lang == 'ar' else 'Image' }}
+                        </span>
                     {% endif %}
                     
                     <!-- Duration -->
@@ -97,14 +112,7 @@
                 </div>
             </div>
             
-            <!-- Share and External Link -->
             <div class="col-auto">
-                {% if episode.media_type in ['youtube', 'facebook'] %}
-                    <a href="{{ episode.media_url }}" target="_blank" class="btn btn-outline-secondary btn-sm">
-                        <i class="fas fa-external-link-alt me-1"></i>
-                        {{ 'مشاهدة في المنصة' if lang == 'ar' else 'View on Platform' }}
-                    </a>
-                {% endif %}
             </div>
         </div>
     </div>

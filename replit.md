@@ -8,6 +8,39 @@ Sawtona Yarwee is a bilingual (Arabic/English) web platform for Muawiyah bin Abi
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes (April 2026)
+
+### UI & Content Updates (April 14, 2026)
+- Replaced "تحميل" (download) button on episode cards with "مشاهدة الآن" link that opens Facebook reels in a new tab
+- Fixed episode cards: audio episodes use the audio player; Facebook/video episodes open their URL directly
+- Removed Instagram social icon from the footer
+- Deleted unused categories: "العلوم والتكنولوجيا" and "الأدب والفنون" from the database
+- Added new episode "يوم العلم الأردني" to "فعاليات المدرسة" with Facebook reel link and يوم العلم cover image
+- Featured episodes limit increased from 3 to 4 to show all school events episodes
+- Added phone number +962 7 8292 2743 to the contact page
+- Font Awesome now served locally (`/static/fontawesome/`) instead of CDN to work with Brave browser shields
+
+### About Page - Team Section Updates
+- Added photo of ناصر إبراهيم المكحل (`/static/images/nasser-almakhal.png`) as team leader
+- Renamed "المعلمون" section to "الطلاب"
+- Removed old teachers section (5 placeholder cards)
+- Students in الطلاب section now support individual photos
+- Current students list:
+  - يوسف محمد الجابر → `yousef-aljaber.jpeg`
+  - حسام باسم الحايك → `husam-alhayek.jpg`
+  - تيم محمد منصور → placeholder
+  - أسامة أحمد مسعود → `osama-masoud.jpeg`
+- Removed "Person" text from placeholder SVG (`/static/images/placeholder-person.svg`)
+
+### School Events Photos & Image Support
+- Added 3 photos to the "فعاليات المدرسة" (School Events) category as cover images:
+  - `الكرامة.webp` → يوم الكرامة episode
+  - `العيد.webp` → يوم العيد episode
+  - `الحقول.jpeg` → الحقول محاضرة episode
+- Added `image` media type support to the multimedia player component
+- Images stored in `/static/uploads/` and linked as cover images in the database
+- Fixed local development server startup (must use `.venv/bin/python app.py` from project root)
+
 ## Recent Changes (August 2025)
 
 ### Documentation and User Support
@@ -92,7 +125,7 @@ Preferred communication style: Simple, everyday language.
 
 ### Frontend Dependencies
 - **Bootstrap 5**: CSS framework for responsive design and UI components
-- **Font Awesome 6**: Icon library for interface elements and social media icons
+- **Font Awesome 6**: Icon library served locally from `/static/fontawesome/` (not CDN)
 - **Google Fonts**: Typography using Cairo (Arabic) and Roboto (English) fonts
 
 ### Backend Dependencies

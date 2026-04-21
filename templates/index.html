@@ -37,21 +37,30 @@
                     <div class="episode-image">
                         <img src="{{ episode.cover_image or url_for('static', filename='images/default-episode.svg') }}" alt="{{ episode.title[lang] or episode.title.ar }}" class="img-fluid">
                         <div class="play-overlay">
-                            <button class="play-btn" onclick="playEpisode('{{ episode.audio_url }}', '{{ episode.title[lang] or episode.title.ar }}')">
+                            {% if episode.media_type == 'audio' %}
+                            <button class="play-btn" onclick="playEpisode('{{ episode.media_url }}', '{{ episode.title[lang] or episode.title.ar }}')">
                                 <i class="fas fa-play"></i>
                             </button>
+                            {% else %}
+                            <a href="{{ episode.media_url }}" target="_blank" rel="noopener noreferrer" class="play-btn">
+                                <i class="fas fa-play"></i>
+                            </a>
+                            {% endif %}
                         </div>
                     </div>
                     <div class="episode-content">
                         <h5 class="episode-title">{{ episode.title[lang] or episode.title.ar }}</h5>
                         <p class="episode-description">{{ episode.description[lang] or episode.description.ar }}</p>
                         <div class="episode-actions">
-                            <button class="btn btn-dark btn-sm" onclick="playEpisode('{{ episode.audio_url }}', '{{ episode.title[lang] or episode.title.ar }}')">
+                            {% if episode.media_type == 'audio' %}
+                            <button class="btn btn-dark btn-sm" onclick="playEpisode('{{ episode.media_url }}', '{{ episode.title[lang] or episode.title.ar }}')">
                                 <i class="fas fa-play"></i> {{ 'استمع الآن' if lang == 'ar' else 'Listen Now' }}
                             </button>
-                            <a href="{{ episode.download_url }}" class="btn btn-outline-dark btn-sm" download>
-                                <i class="fas fa-download"></i> {{ 'تحميل' if lang == 'ar' else 'Download' }}
+                            {% else %}
+                            <a href="{{ episode.media_url }}" class="btn btn-dark btn-sm" target="_blank" rel="noopener noreferrer">
+                                <i class="fas fa-play"></i> {{ 'مشاهدة الآن' if lang == 'ar' else 'Watch Now' }}
                             </a>
+                            {% endif %}
                         </div>
                     </div>
                 </div>

@@ -66,14 +66,6 @@
                     <div class="episode-content">
                         <h5 class="episode-title">{{ episode.title[lang] or episode.title.ar }}</h5>
                         <p class="episode-description">{{ episode.description[lang] or episode.description.ar }}</p>
-                        <div class="episode-meta">
-                            <span class="episode-duration">
-                                <i class="fas fa-clock"></i> {{ episode.duration or '00:00' }}
-                            </span>
-                            <span class="episode-date">
-                                <i class="fas fa-calendar"></i> {{ episode.date or '' }}
-                            </span>
-                        </div>
                         <div class="episode-actions">
                             {% if episode.media_type in ['youtube', 'facebook'] %}
                                 <a href="/episode/{{ episode.id }}" class="btn btn-dark btn-sm">

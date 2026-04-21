@@ -358,6 +358,32 @@ body {
     font-weight: 500;
 }
 
+.episode-embed {
+    position: relative;
+}
+
+.episode-embed .ratio {
+    min-height: 250px;
+}
+
+.episode-embed iframe {
+    width: 100%;
+    height: 100%;
+}
+
+.episode-category-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--jordan-red);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    z-index: 10;
+}
+
 .episode-content {
     padding: 1.5rem;
 }
@@ -402,9 +428,7 @@ body {
     height: 100%;
 }
 
-.team-card:hover {
-    transform: translateY(-5px);
-}
+.team-card:hover { transform: translateY(-5px); }
 
 .team-photo img {
     width: 120px;
@@ -412,11 +436,6 @@ body {
     object-fit: cover;
     border: 4px solid var(--jordan-green);
     margin-bottom: 1rem;
-}
-
-.team-leader .team-photo img {
-    width: 150px;
-    height: 150px;
 }
 
 .team-name {
@@ -430,6 +449,163 @@ body {
     color: var(--jordan-red);
     font-weight: 500;
     font-size: 0.9rem;
+}
+
+/* Leader Card */
+.leader-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.06);
+    position: relative;
+}
+
+.leader-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--jordan-red), var(--jordan-green));
+}
+
+.leader-photo-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.leader-photo {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.leader-badge {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: linear-gradient(135deg, var(--jordan-red), #c0392b);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.leader-tag {
+    background: linear-gradient(135deg, var(--jordan-red), #c0392b);
+    color: white;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.leader-name {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.leader-bio {
+    color: #555;
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+
+.leader-stats {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f0f4f0;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--jordan-green);
+}
+
+.stat-item i { font-size: 0.9rem; }
+
+/* Student Cards */
+.student-card {
+    background: white;
+    border-radius: 18px;
+    padding: 1.8rem 1.2rem;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    height: 100%;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.student-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.student-photo-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.student-photo {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--jordan-green);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.student-icon-badge {
+    position: absolute;
+    bottom: 4px;
+    right: 0px;
+    background: var(--jordan-green);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    border: 2px solid white;
+}
+
+.student-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.student-role-badge {
+    background: linear-gradient(135deg, var(--jordan-green), #1a7a3a);
+    color: white;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 500;
 }
 
 /* VMV Cards */

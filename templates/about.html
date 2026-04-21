@@ -84,79 +84,65 @@
 <!-- Team Section -->
 <section class="team-section py-5">
     <div class="container">
-        <h2 class="section-title text-center mb-5">
-            {{ 'فريق صوتنا يروي' if lang == 'ar' else 'Sawtona Yarwee Team' }}
-        </h2>
-        
+        <div class="text-center mb-5">
+            <h2 class="section-title">{{ 'فريق صوتنا يروي' if lang == 'ar' else 'Sawtona Yarwee Team' }}</h2>
+            <p class="text-muted">{{ 'نخبة من المعلمين والطلاب المبدعين' if lang == 'ar' else 'A group of creative teachers and students' }}</p>
+        </div>
+
         <!-- Team Leader -->
-        <div class="team-leader mb-5">
-            <div class="row align-items-center">
-                <div class="col-md-3 text-center">
-                    <div class="team-photo">
-                        <img src="{{ url_for('static', filename='images/placeholder-person.svg') }}" alt="Team Leader" class="img-fluid rounded-circle">
+        <div class="leader-card mb-5">
+            <div class="row align-items-center g-0">
+                <div class="col-md-4 text-center p-4">
+                    <div class="leader-photo-wrapper">
+                        <img src="{{ url_for('static', filename='images/nasser-almakhal.png') }}"
+                             alt="ناصر المكحل"
+                             class="leader-photo">
+                        <div class="leader-badge">
+                            <i class="fas fa-star"></i>
+                        </div>
                     </div>
                 </div>
-                <div class="col-md-9">
-                    <h4 class="team-role">{{ 'رئيس فريق صوتنا يروي' if lang == 'ar' else 'Sawtona Yarwee Team Leader' }}</h4>
-                    <h3 class="team-name">{{ 'ناصر إبراهيم المكحل' if lang == 'ar' else 'Nasser Ibrahim Al-Makhal' }}</h3>
-                    <p class="team-description">
-                        {{ 'يقود الفريق نحو تحقيق أهداف المبادرة في تطوير مهارات الطلاب وتعزيز روح الإبداع والتميز' if lang == 'ar' else 'Leading the team towards achieving the initiative goals in developing student skills and enhancing the spirit of creativity and excellence' }}
+                <div class="col-md-8 p-4">
+                    <h3 class="leader-name">{{ 'ناصر إبراهيم المكحل' if lang == 'ar' else 'Nasser Ibrahim Al-Makhal' }}</h3>
+                    <p class="leader-title text-muted mb-3">{{ 'مشرف مبادرة صوتنا يروي' if lang == 'ar' else 'Sawtona Yarwee Initiative Supervisor' }}</p>
+                    <p class="leader-bio">
+                        {{ 'يقود الأستاذ ناصر المكحل فريق صوتنا يروي بخبرة تربوية واسعة، ويعمل على تطوير مهارات الطلاب في الإعلام والتواصل، وتحويل إبداعاتهم إلى محتوى تعليمي ملهم يعكس هوية المدرسة وقيمها.' if lang == 'ar' else 'Nasser Al-Makhal leads the Sawtona Yarwee team with extensive educational experience, working to develop students skills in media and communication.' }}
                     </p>
                 </div>
             </div>
         </div>
 
-        <!-- Teachers Team -->
-        <div class="teachers-section mb-5">
-            <h3 class="subsection-title">{{ 'المعلمون' if lang == 'ar' else 'Teachers' }}</h3>
-            <div class="row">
-                {% set teachers = [
-                    {'name_ar': 'ناصر إبراهيم محمد المكحل', 'name_en': 'Nasser Ibrahim Mohammed Al-Makhal'},
-                    {'name_ar': 'حماد يوسف حماد الصويتي', 'name_en': 'Hammad Youssef Hammad Al-Suwaiti'},
-                    {'name_ar': 'أمجد طاهر محمود الشواهنة', 'name_en': 'Amjad Taher Mahmoud Al-Shawahna'},
-                    {'name_ar': 'وليد صالح يوسف صرصور', 'name_en': 'Waleed Saleh Youssef Sarsour'},
-                    {'name_ar': 'محمد زهير عبد المحيد فرعون', 'name_en': 'Mohammed Zuhair Abdul Mohayyed Pharaoh'}
-                ] %}
-                
-                {% for teacher in teachers %}
-                <div class="col-md-6 col-lg-4 mb-4">
-                    <div class="team-card">
-                        <div class="team-photo">
-                            <img src="{{ url_for('static', filename='images/placeholder-person.svg') }}" alt="{{ teacher.name_ar }}" class="img-fluid rounded-circle">
-                        </div>
-                        <div class="team-info">
-                            <h5 class="team-name">{{ teacher['name_' + lang] }}</h5>
-                            <p class="team-role">{{ 'معلم' if lang == 'ar' else 'Teacher' }}</p>
-                        </div>
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
-        </div>
-
         <!-- Students Team -->
-        <div class="students-section">
-            <h3 class="subsection-title">{{ 'الطلاب' if lang == 'ar' else 'Students' }}</h3>
-            <div class="row">
-                {% set students = [
-                    {'name_ar': 'أسامة أحمد زهير مسعود', 'name_en': 'Osama Ahmed Zuhair Masoud'},
-                    {'name_ar': 'عبد العزيز فؤاد محمد صبيح', 'name_en': 'Abdul Aziz Fouad Mohammed Sabeeh'}
-                ] %}
-                
-                {% for student in students %}
-                <div class="col-md-6 col-lg-4 mb-4">
-                    <div class="team-card">
-                        <div class="team-photo">
-                            <img src="{{ url_for('static', filename='images/placeholder-person.svg') }}" alt="{{ student.name_ar }}" class="img-fluid rounded-circle">
-                        </div>
-                        <div class="team-info">
-                            <h5 class="team-name">{{ student['name_' + lang] }}</h5>
-                            <p class="team-role">{{ 'طالب' if lang == 'ar' else 'Student' }}</p>
+        <div class="text-center mb-4">
+            <h3 class="subsection-title">{{ 'طلاب الفريق' if lang == 'ar' else 'Team Students' }}</h3>
+        </div>
+        <div class="row justify-content-center">
+            {% set students = [
+                {'name_ar': 'يوسف محمد الجابر',  'name_en': 'Yousef Mohammed Al-Jaber', 'role_ar': 'مبرمج',             'role_en': 'Programmer',         'photo': 'yousef-aljaber.jpeg',   'icon': 'fas fa-code',        'pos': 'center'},
+                {'name_ar': 'حسام باسم الحايك',   'name_en': 'Husam Basem Al-Hayek',     'role_ar': 'مبرمج',             'role_en': 'Programmer',         'photo': 'husam-alhayek.jpg',     'icon': 'fas fa-code',        'pos': 'center'},
+                {'name_ar': 'تيم محمد منصور',     'name_en': 'Taym Mohammed Mansour',    'role_ar': 'مبرمج',             'role_en': 'Programmer',         'photo': 'placeholder-person.svg','icon': 'fas fa-code',        'pos': 'center'},
+                {'name_ar': 'أسامة أحمد مسعود',  'name_en': 'Osama Ahmed Masoud',       'role_ar': 'مصمم إبداعي',       'role_en': 'Creative Designer',  'photo': 'osama-masoud.jpeg',     'icon': 'fas fa-paint-brush', 'pos': 'center'},
+                {'name_ar': 'عبد العزيز',         'name_en': 'Abdulaziz',                'role_ar': 'مصمم إبداعي',       'role_en': 'Creative Designer',  'photo': 'abdulaziz.jpeg',        'icon': 'fas fa-paint-brush', 'pos': '20% 30%'}
+            ] %}
+            {% for student in students %}
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="student-card">
+                    <div class="student-photo-wrapper">
+                        <img src="{{ url_for('static', filename='images/' + student.photo) }}"
+                             alt="{{ student['name_' + lang] }}"
+                             class="student-photo"
+                             style="object-position: {{ student.pos }}">
+                        <div class="student-icon-badge">
+                            <i class="{{ student.icon }}"></i>
                         </div>
                     </div>
+                    <div class="student-info">
+                        <h5 class="student-name">{{ student['name_' + lang] }}</h5>
+                        <span class="student-role-badge">{{ student['role_' + lang] }}</span>
+                    </div>
                 </div>
-                {% endfor %}
             </div>
+            {% endfor %}
         </div>
     </div>
 </section>
